@@ -18,3 +18,6 @@ func add_time(seconds: float):
 	self.wait_time += seconds
 	self.start()
 	animation_player.play("addTime")
+
+func _on_mob_has_attacked() -> void:
+	add_time(10)
