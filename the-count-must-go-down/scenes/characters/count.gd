@@ -7,6 +7,7 @@ extends Node
 @export var links_texture_progress_bar_3: TextureProgressBar 
 @export var rechts_texture_progress_bar_4: TextureProgressBar 
 
+
 const DAMAGE_OBJECT = preload("uid://bt37x0j3i2ab4")
 const CoolDown_A_1_Max = 1.0
 const CoolDown_A_2_Max = 2.0
