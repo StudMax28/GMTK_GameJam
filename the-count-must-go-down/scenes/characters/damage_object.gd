@@ -3,6 +3,7 @@ extends Area2D
 
 const speed = 200.0
 var velocity := Vector2.ZERO
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var apply_gravity = false
 
@@ -18,6 +19,9 @@ func _physics_process(delta: float) -> void:
 	# Bewegt den Stein absolut zuverlässig jeden Frame
 	global_position += velocity * delta
 
+func play_bounce() -> void:
+	animation_player.play("bounce_stone")
+	
 func destroy() -> void:
 	queue_free()
 

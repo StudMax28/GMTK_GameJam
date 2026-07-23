@@ -6,6 +6,7 @@ const DAMAGE_OBJECT = preload("uid://bt37x0j3i2ab4")
 @onready var timer: Timer = $"../Timer"
 @onready var spawn_point_rocks: Node2D = $SpawnPointRocks
 var gravity_on := false
+
 func _ready() -> void:
 	timer.set_wait_time(180.0)
 		
@@ -14,26 +15,35 @@ func _physics_process(delta: float) -> void:
 	
 	if Input.is_action_just_pressed("Count_Attack_1"):
 		gravity_on = false
-		shoot(Vector2.LEFT,1)
+		shoot(Vector2.LEFT,1, false)
+		timer.start(timer.time_left + 10.0)
 	elif Input.is_action_just_pressed("Count_Attack_2"):
 		var richtung_links_oben = Vector2(-1, -1).normalized()
 		gravity_on = true
-		shoot(richtung_links_oben,1)
+		shoot(richtung_links_oben,1, false)
+		timer.start(timer.time_left + 10.0)
 	elif Input.is_action_just_pressed("Count_Attack_3"):
 		var richtung_links_oben = Vector2(-1, -1).normalized()
 		gravity_on = true
-		shoot(richtung_links_oben,3)
+		shoot(richtung_links_oben,3, false)
+		timer.start(timer.time_left + 20.0)
 	elif Input.is_action_just_pressed("Count_Attack_4"):
-		gravity_on = true
+		gravity_on = false
+		timer.start(timer.time_left + 10.0)
+		shoot(Vector2.LEFT,1, true)
+	if timer.time_left > 300:
+		get_tree().paused = true
 
-func shoot(direction: Vector2, count: int):
+func shoot(direction: Vector2, count: int, should_rotate: bool):
 	if count == 1:
 		var stone = DAMAGE_OBJECT.instantiate()
 		stone.global_position = spawn_point_rocks.global_position
 		stone.set_direction(direction)
-		
 		stone.apply_gravity = gravity_on
 		get_parent().add_child(stone)
+		if should_rotate == true:
+			stone.play_bounce()
+			
 	elif count == 3:
 		var stone1 = DAMAGE_OBJECT.instantiate()
 		stone1.scale = Vector2(0.3,0.3)
