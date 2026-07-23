@@ -1,13 +1,17 @@
 [gd_scene format=3 uid="uid://bsclvus71jxpa"]
 
-[ext_resource type="Script" uid="uid://cy4p6qhxbwx1" path="res://scenes/characters/mob.gd" id="1_hqmcy"]
+[ext_resource type="Script" uid="uid://yyf504edj68t" path="res://scenes/characters/mob.gd" id="1_hqmcy"]
 [ext_resource type="Texture2D" uid="uid://bsbg6e0cknjty" path="res://icon.svg" id="1_m05eo"]
+[ext_resource type="Script" uid="uid://dpne15fbaw1am" path="res://scenes/characters/movement/physics_movement.gd" id="3_eg4kv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g7g4h"]
 radius = 15.0
 
-[node name="Mob" type="CharacterBody2D" unique_id=1826549666]
+[node name="Mob" type="CharacterBody2D" unique_id=1826549666 node_paths=PackedStringArray("movement_component")]
+scale = Vector2(3, 3)
 script = ExtResource("1_hqmcy")
+movement_component = NodePath("Movement")
+max_fall_speed = 1000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2109075496]
 scale = Vector2(0.22300628, 0.22300628)
@@ -15,3 +19,6 @@ texture = ExtResource("1_m05eo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1379935060]
 shape = SubResource("CircleShape2D_g7g4h")
+
+[node name="Movement" type="Node" parent="." unique_id=1982734001]
+script = ExtResource("3_eg4kv")
