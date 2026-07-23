@@ -5,6 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_yb8db"]
 [ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_lsjn3"]
 [ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob/mob.tscn" id="5_fh32d"]
+[ext_resource type="Texture2D" uid="uid://mv32l62k5up1" path="res://scenes/Assets/Pfeil-Oben.png" id="6_6a4ci"]
+[ext_resource type="Texture2D" uid="uid://byxi3u1c22okc" path="res://scenes/Assets/Pfeil-Unten.png" id="7_6a4ci"]
+[ext_resource type="Texture2D" uid="uid://vy2ej34vaia5" path="res://scenes/Assets/Pfeil-Links.png" id="8_srrlh"]
+[ext_resource type="Texture2D" uid="uid://dxna254nlkths" path="res://scenes/Assets/Pfeil-Rechts.png" id="9_ammj5"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fh32d"]
 
@@ -88,18 +92,6 @@ shape = SubResource("WorldBoundaryShape2D_fh32d")
 [node name="Count" parent="." unique_id=314943667 instance=ExtResource("1_7y6o0")]
 position = Vector2(1080, 588)
 
-[node name="Timer_Label" type="RichTextLabel" parent="." unique_id=828410325]
-custom_minimum_size = Vector2(100, 0)
-offset_left = 1018.0
-offset_top = 34.0
-offset_right = 1118.0
-offset_bottom = 74.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 28
-text = "03:00"
-fit_content = true
-scroll_active = false
-
 [node name="Timer" type="Timer" parent="." unique_id=1849516795]
 autostart = true
 
@@ -116,6 +108,84 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
 
-[node name="GridContainer" type="GridContainer" parent="CanvasLayer/MarginContainer" unique_id=585298994]
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/MarginContainer" unique_id=154343735]
+custom_minimum_size = Vector2(0, 30)
+custom_maximum_size = Vector2(-1, 30)
 layout_mode = 2
+step = 1.0
+value = 50.0
+rounded = true
+show_percentage = false
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=433341725]
+layout_mode = 2
+theme_override_constants/margin_top = 30
+
+[node name="Timer_Label" type="RichTextLabel" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=828410325]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 28
+text = "03:00"
+fit_content = true
+scroll_active = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=301738666]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="Oben_TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1298309789]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("6_6a4ci")
+texture_progress = ExtResource("6_6a4ci")
+tint_under = Color(1, 1, 1, 0.5372549)
+tint_over = Color(1, 1, 1, 0.26666668)
+tint_progress = Color(0.46407622, 0.14449224, 0.6734466, 1)
+
+[node name="Unten_TextureProgressBar2" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=979669794]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("7_6a4ci")
+texture_progress = ExtResource("7_6a4ci")
+tint_under = Color(1, 1, 1, 0.5372549)
+tint_over = Color(1, 1, 1, 0.26666668)
+tint_progress = Color(0.46407622, 0.14449224, 0.6734466, 1)
+
+[node name="Links_TextureProgressBar3" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=228538867]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("8_srrlh")
+texture_progress = ExtResource("8_srrlh")
+tint_under = Color(1, 1, 1, 0.5372549)
+tint_over = Color(1, 1, 1, 0.26666668)
+tint_progress = Color(0.46407622, 0.14449224, 0.6734466, 1)
+
+[node name="Rechts_TextureProgressBar4" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1870224976]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("9_ammj5")
+texture_progress = ExtResource("9_ammj5")
+tint_under = Color(1, 1, 1, 0.5372549)
+tint_over = Color(1, 1, 1, 0.26666668)
+tint_progress = Color(0.46407622, 0.14449224, 0.6734466, 1)

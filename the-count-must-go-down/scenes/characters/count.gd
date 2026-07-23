@@ -1,6 +1,6 @@
 extends Node
+@onready var timer_label: RichTextLabel = $"../CanvasLayer/MarginContainer/MarginContainer/Timer_Label"
 
-@onready var timer_label: RichTextLabel = $"../Timer_Label"
 const DAMAGE_OBJECT = preload("uid://bt37x0j3i2ab4")
 
 @onready var timer: Timer = $"../Timer"
