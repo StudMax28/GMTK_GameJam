@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bpc1ebn0h2f3r"]
+
+[ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob.tscn" id="1_wvq6k"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0ctqc"]
+
+[node name="TestScene" type="Node2D" unique_id=955029561]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=870530964]
+position = Vector2(578, 324)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=261617662]
+offset_right = 1155.0
+offset_bottom = 648.0
+color = Color(0.3347258, 0.39699826, 0.18746874, 1)
+
+[node name="World Boundaries" type="Node" parent="." unique_id=717775623]
+
+[node name="Lower Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1095899525]
+position = Vector2(0, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Lower Bound" unique_id=1265600332]
+shape = SubResource("WorldBoundaryShape2D_0ctqc")
+
+[node name="Left Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1832525484]
+position = Vector2(0, 644)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Left Bound" unique_id=600879021]
+shape = SubResource("WorldBoundaryShape2D_0ctqc")
+
+[node name="Upper Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1785057276]
+position = Vector2(1155, 0)
+rotation = 3.1415925
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Upper Bound" unique_id=1593619712]
+shape = SubResource("WorldBoundaryShape2D_0ctqc")
+
+[node name="Right Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1547229814]
+position = Vector2(1155, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Right Bound" unique_id=1126052395]
+shape = SubResource("WorldBoundaryShape2D_0ctqc")
+
+[node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("1_wvq6k")]
+position = Vector2(78, 589)
