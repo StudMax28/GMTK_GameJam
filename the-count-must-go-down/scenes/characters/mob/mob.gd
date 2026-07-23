@@ -1,5 +1,8 @@
 extends CharacterBody2D
 
+@onready var members: Node2D = $Members
+
+
 @export var movement_component: MovementComponent
 @export var attack_component: AttackComponent
 
@@ -8,6 +11,8 @@ extends CharacterBody2D
 @export var fall_multiplier := 2.0
 @export var low_jump_multiplier := 3.0
 @export var max_fall_speed := 900.0
+
+
 
 func _ready() -> void:
 	return

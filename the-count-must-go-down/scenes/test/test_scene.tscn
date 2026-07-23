@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://17pttm1sj7dm"]
 
 [ext_resource type="Texture2D" uid="uid://i4exqckxyfv2" path="res://scenes/Assets/Hills Layer 01.png" id="1_lpkca"]
-[ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob.tscn" id="1_wvq6k"]
+[ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob/mob.tscn" id="1_wvq6k"]
 [ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_omf4g"]
 [ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_cntqm"]
 [ext_resource type="PackedScene" uid="uid://c735kus687su7" path="res://scenes/characters/count.tscn" id="4_omf4g"]
@@ -98,4 +98,4 @@ scroll_active = false
 autostart = true
 
 [node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("1_wvq6k")]
-position = Vector2(147, 165)
+position = Vector2(198, 208)

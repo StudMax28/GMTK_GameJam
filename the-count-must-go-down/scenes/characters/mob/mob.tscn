@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bsclvus71jxpa"]
+
+[ext_resource type="Script" uid="uid://yyf504edj68t" path="res://scenes/characters/mob/mob.gd" id="1_hqmcy"]
+[ext_resource type="PackedScene" uid="uid://dgr5amgew248i" path="res://scenes/characters/mob/mob_member.tscn" id="2_qj1q0"]
+[ext_resource type="Script" uid="uid://dpne15fbaw1am" path="res://scenes/characters/mob/movement/physics_movement.gd" id="3_qj1q0"]
+[ext_resource type="Script" uid="uid://d4bfnpu06wcci" path="res://scenes/characters/mob/attack/attack_component.gd" id="4_eil72"]
+[ext_resource type="PackedScene" uid="uid://bu8u1a3fhlh4s" path="res://scenes/characters/mob/projectiles/Pitchfork.tscn" id="5_qj1q0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qj1q0"]
+radius = 15.0
+height = 61.0
+
+[node name="Mob" type="CharacterBody2D" unique_id=1826549666 node_paths=PackedStringArray("movement_component", "attack_component")]
+scale = Vector2(2, 2)
+script = ExtResource("1_hqmcy")
+movement_component = NodePath("Movement")
+attack_component = NodePath("Attack")
+max_fall_speed = 1000.0
+
+[node name="Members" type="Node2D" parent="." unique_id=504663867]
+position = Vector2(0, 1)
+
+[node name="MobMember_1" parent="Members" unique_id=1208650912 instance=ExtResource("2_qj1q0")]
+position = Vector2(2, -3.5)
+scale = Vector2(0.20985624, 0.20910674)
+
+[node name="MobMember_2" parent="Members" unique_id=1548184372 instance=ExtResource("2_qj1q0")]
+position = Vector2(22.5, -1.5000002)
+scale = Vector2(0.20985624, 0.20910674)
+
+[node name="MobMember_3" parent="Members" unique_id=1301708078 instance=ExtResource("2_qj1q0")]
+position = Vector2(-19.499998, 0)
+scale = Vector2(0.20985624, 0.20910674)
+
+[node name="MobMember_4" parent="Members" unique_id=411418697 instance=ExtResource("2_qj1q0")]
+position = Vector2(16, 2)
+scale = Vector2(0.20985624, 0.20910674)
+
+[node name="MobMember_5" parent="Members" unique_id=1430525878 instance=ExtResource("2_qj1q0")]
+position = Vector2(-11, 2.5)
+scale = Vector2(0.20985624, 0.20910674)
+
+[node name="HitArea" type="Area2D" parent="." unique_id=1959013019]
+rotation = 1.5707964
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="HitArea" unique_id=1377387212]
+position = Vector2(0, -5.9604645e-08)
+rotation = 3.1415927
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_qj1q0")
+debug_color = Color(0.83929205, 0.32248318, 0.547565, 0.41960785)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1379935060]
+position = Vector2(0, -5.9604645e-08)
+rotation = 1.5707964
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_qj1q0")
+
+[node name="Movement" type="Node" parent="." unique_id=1982734001]
+script = ExtResource("3_qj1q0")
+
+[node name="Attack" type="Node2D" parent="." unique_id=524015062]
+position = Vector2(0, -1)
+rotation = -0.03490658
+scale = Vector2(0.2230063, 0.2230063)
+script = ExtResource("4_eil72")
+projectile = ExtResource("5_qj1q0")
+attack_speed = 0.2
+
+[node name="Timer" type="Timer" parent="Attack" unique_id=909450882]
+one_shot = true
+
+[connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]

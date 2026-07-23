@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bu8u1a3fhlh4s"]
 
-[ext_resource type="Script" uid="uid://3wid7lyjvcfy" path="res://scenes/projectiles/pitchfork.gd" id="1_s4nix"]
+[ext_resource type="Script" uid="uid://3wid7lyjvcfy" path="res://scenes/characters/mob/projectiles/pitchfork.gd" id="1_s4nix"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y3rot"]
 size = Vector2(40, 6)
@@ -22,7 +22,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_jsai8"]
 resource_name = "flutter"
-length = 0.19999999999999998
+length = 0.2
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
