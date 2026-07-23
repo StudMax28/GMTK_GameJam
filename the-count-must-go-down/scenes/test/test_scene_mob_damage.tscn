@@ -49,8 +49,8 @@ tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(2.0936877e-06, 0.6479697, 0.16547444, 1), Color(2.0936877e-06, 0.6479697, 0.16547444, 1)]
+"update": 1,
+"values": [Color(2.0936877e-06, 0.6479697, 0.16547444, 1), Color(0, 0, 0, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -77,8 +77,8 @@ tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.9666667),
 "transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(1, 0, 0, 1), Color(1, 0, 0, 1)]
+"update": 1,
+"values": [Color(1, 0, 0, 1), Color(0, 0, 0, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -198,4 +198,5 @@ libraries/ = SubResource("AnimationLibrary_elqhd")
 [node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("5_elqhd")]
 position = Vector2(198, 566)
 
+[connection signal="has_attacked" from="Mob" to="Timer" method="_on_mob_has_attacked"]
 [connection signal="has_died" from="Mob" to="." method="_on_mob_has_died"]
