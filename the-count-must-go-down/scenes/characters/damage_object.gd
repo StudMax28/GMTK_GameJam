@@ -1,3 +1,4 @@
+class_name DamageObject
 extends RigidBody2D
 
 const Throw_Force = 600.0

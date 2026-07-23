@@ -85,3 +85,10 @@ shape = SubResource("RectangleShape2D_y3rot")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=784783145]
 libraries/ = SubResource("AnimationLibrary_r4ujx")
 autoplay = &"flutter"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=297221280]
+position = Vector2(4.0000005, 1)
+scale = Vector2(2.4399986, 0.44000024)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
