@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bpc1ebn0h2f3r"]
 
-[ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob.tscn" id="1_wvq6k"]
+[ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob.tscn" id="1_riwpn"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0ctqc"]
 
-[node name="TestScene" type="Node2D" unique_id=955029561]
+[node name="TestSceneMobMovement" type="Node2D" unique_id=955029561]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=870530964]
 position = Vector2(578, 324)
@@ -43,5 +43,12 @@ rotation = -1.5707964
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Right Bound" unique_id=1126052395]
 shape = SubResource("WorldBoundaryShape2D_0ctqc")
 
-[node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("1_wvq6k")]
-position = Vector2(78, 589)
+[node name="Count Bound" type="StaticBody2D" parent="World Boundaries" unique_id=472375968]
+position = Vector2(866, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=650139350]
+shape = SubResource("WorldBoundaryShape2D_0ctqc")
+
+[node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("1_riwpn")]
+position = Vector2(147, 165)

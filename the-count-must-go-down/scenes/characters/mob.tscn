@@ -1,17 +1,93 @@
 [gd_scene format=3 uid="uid://bsclvus71jxpa"]
 
-[ext_resource type="Script" uid="uid://cy4p6qhxbwx1" path="res://scenes/characters/mob.gd" id="1_hqmcy"]
+[ext_resource type="Script" uid="uid://yyf504edj68t" path="res://scenes/characters/mob.gd" id="1_hqmcy"]
 [ext_resource type="Texture2D" uid="uid://bsbg6e0cknjty" path="res://icon.svg" id="1_m05eo"]
+[ext_resource type="Script" uid="uid://dpne15fbaw1am" path="res://scenes/characters/movement/physics_movement.gd" id="3_eg4kv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g7g4h"]
 radius = 15.0
 
-[node name="Mob" type="CharacterBody2D" unique_id=1826549666]
+[sub_resource type="Animation" id="Animation_eg4kv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -1)]
+}
+
+[sub_resource type="Animation" id="Animation_1kwvu"]
+resource_name = "move"
+length = 0.2
+loop_mode = 2
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [-0.034906585, 0.0, 0.034906585]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -1), Vector2(0, 0), Vector2(0, -1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a7tg6"]
+_data = {
+&"RESET": SubResource("Animation_eg4kv"),
+&"move": SubResource("Animation_1kwvu")
+}
+
+[node name="Mob" type="CharacterBody2D" unique_id=1826549666 node_paths=PackedStringArray("movement_component")]
+scale = Vector2(3, 3)
 script = ExtResource("1_hqmcy")
+movement_component = NodePath("Movement")
+max_fall_speed = 1000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2109075496]
+position = Vector2(0, -1)
 scale = Vector2(0.22300628, 0.22300628)
 texture = ExtResource("1_m05eo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1379935060]
 shape = SubResource("CircleShape2D_g7g4h")
+
+[node name="Movement" type="Node" parent="." unique_id=1982734001]
+script = ExtResource("3_eg4kv")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=503326591]
+root_node = NodePath("../Movement")
+libraries/ = SubResource("AnimationLibrary_a7tg6")
+autoplay = &"move"
