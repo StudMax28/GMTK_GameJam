@@ -4,78 +4,91 @@
 [ext_resource type="Texture2D" uid="uid://i4exqckxyfv2" path="res://scenes/Assets/Hills Layer 01.png" id="1_fh32d"]
 [ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_yb8db"]
 [ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_lsjn3"]
+[ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob.tscn" id="5_fh32d"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1sea3"]
-size = Vector2(2632, 43)
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yb8db"]
 
 [node name="TestSceneCount" type="Node2D" unique_id=1573073600]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=664282604]
-position = Vector2(577, 322)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=815648221]
+position = Vector2(578, 324)
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=884511435]
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=865892254]
 scroll_scale = Vector2(0.3, 1)
+scroll_offset = Vector2(0.3, 0)
 repeat_size = Vector2(470, 0)
+autoscroll = Vector2(-10, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=379400823]
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=804403837]
 position = Vector2(577, 329.00003)
 scale = Vector2(2.2539065, 2.5703127)
 texture = ExtResource("1_fh32d")
 region_rect = Rect2(416, 200, 0, 0)
 
-[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1632384257]
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1935230278]
 scroll_scale = Vector2(0.5, 1)
+scroll_offset = Vector2(0.5, 0)
 repeat_size = Vector2(500, 0)
+autoscroll = Vector2(-20, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1710682887]
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1499675174]
 position = Vector2(577, 329.00003)
 scale = Vector2(2.2539065, 2.5703127)
 texture = ExtResource("2_yb8db")
 
-[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1499632576]
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=889826503]
+scroll_offset = Vector2(1, 0)
 repeat_size = Vector2(500, 0)
+autoscroll = Vector2(-90, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1846581912]
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=2115385871]
 position = Vector2(577, 329.00003)
 scale = Vector2(2.2539065, 2.5703127)
 texture = ExtResource("3_lsjn3")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1269033777]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 10.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(115.37758, 64.77205)
-size_flags_horizontal = 3
-size_flags_vertical = 3
-color = Color(0.8795402, 0.9499598, 0.97089094, 1)
+[node name="World Boundaries" type="Node" parent="." unique_id=1609938147]
 
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=477053959]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 599.99994
-offset_right = 10.0
-offset_bottom = 609.99994
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(115.37758, 5.77206)
-size_flags_horizontal = 3
-size_flags_vertical = 3
-color = Color(0.17478606, 0.36171925, 0.15984172, 1)
+[node name="Lower Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1400778754]
+position = Vector2(0, 616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Lower Bound" unique_id=1677850464]
+shape = SubResource("WorldBoundaryShape2D_yb8db")
+
+[node name="Left Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1044462306]
+position = Vector2(0, 644)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Left Bound" unique_id=1521890537]
+shape = SubResource("WorldBoundaryShape2D_yb8db")
+
+[node name="Upper Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1358451903]
+position = Vector2(1155, 0)
+rotation = 3.1415925
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Upper Bound" unique_id=2081351858]
+shape = SubResource("WorldBoundaryShape2D_yb8db")
+
+[node name="Right Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1981890824]
+position = Vector2(1155, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Right Bound" unique_id=799630839]
+shape = SubResource("WorldBoundaryShape2D_yb8db")
+
+[node name="Count Bound" type="StaticBody2D" parent="World Boundaries" unique_id=2127848075]
+position = Vector2(866, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=1575602405]
+shape = SubResource("WorldBoundaryShape2D_yb8db")
 
 [node name="Count" parent="." unique_id=314943667 instance=ExtResource("1_7y6o0")]
-position = Vector2(1078, 595.00006)
+position = Vector2(1080, 588)
 
-[node name="Timer_Label" type="RichTextLabel" parent="." unique_id=1394650276]
+[node name="Timer_Label" type="RichTextLabel" parent="." unique_id=2046346281]
 custom_minimum_size = Vector2(100, 0)
 offset_left = 1018.0
 offset_top = 34.0
@@ -87,11 +100,8 @@ text = "03:00"
 fit_content = true
 scroll_active = false
 
-[node name="Timer" type="Timer" parent="." unique_id=1740993894]
+[node name="Timer" type="Timer" parent="." unique_id=1543729961]
 autostart = true
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=652948919]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=540605790]
-position = Vector2(797, 636.5)
-shape = SubResource("RectangleShape2D_1sea3")
+[node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("5_fh32d")]
+position = Vector2(147, 165)

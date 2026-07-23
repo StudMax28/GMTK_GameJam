@@ -5,20 +5,27 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13nmn"]
 size = Vector2(53, 49)
 
-[node name="DamageObject" type="RigidBody2D" unique_id=1362321639]
+[node name="DamageObject" type="Area2D" unique_id=238155016]
+disable_mode = 2
+gravity_space_override = 1
+gravity = 75.0
 script = ExtResource("1_juyhj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1122247381]
-position = Vector2(26.5, 25.5)
 shape = SubResource("RectangleShape2D_13nmn")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=925489054]
-offset_right = 53.0
-offset_bottom = 50.0
+offset_left = -27.0
+offset_top = -25.0
+offset_right = 26.0
+offset_bottom = 25.0
 color = Color(0.28485027, 0.28485027, 0.28485027, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=1321580037]
 wait_time = 5.0
 autostart = true
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2105656816]
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

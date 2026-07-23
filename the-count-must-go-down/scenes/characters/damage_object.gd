@@ -1,15 +1,26 @@
 class_name DamageObject
-extends RigidBody2D
+extends Area2D
 
-const Throw_Force = 600.0
-@onready var timer: Timer = $Timer
+const speed = 200.0
+var velocity := Vector2.ZERO
 
+var apply_gravity = false
+
+func _ready() -> void:
+	gravity = randf_range(40.0,85.0)
 func set_direction(dir: Vector2) -> void:
-	apply_central_impulse(dir * Throw_Force)
+	velocity = dir * speed
 	
+func _physics_process(delta: float) -> void:
+	if apply_gravity:		
+		velocity.y += gravity * delta
+	
+	# Bewegt den Stein absolut zuverlässig jeden Frame
+	global_position += velocity * delta
+
 func destroy() -> void:
 	queue_free()
 
 
-func _on_timer_timeout() -> void:
-	destroy()
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	queue_free()
