@@ -4,10 +4,11 @@
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1sea3"]
 
-[node name="Count" type="Sprite2D" unique_id=314943667]
+[node name="Count" type="Sprite2D" unique_id=314943667 node_paths=PackedStringArray("spawn_point_rocks")]
 scale = Vector2(36.245743, 38.146515)
 texture = SubResource("PlaceholderTexture2D_1sea3")
 script = ExtResource("1_apauj")
+spawn_point_rocks = NodePath("SpawnPointRocks")
 
 [node name="SpawnPointRocks" type="Node2D" parent="." unique_id=755679834]
 position = Vector2(-2.0140295, -1.110223e-16)
