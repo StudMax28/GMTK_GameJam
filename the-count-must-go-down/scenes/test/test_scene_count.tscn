@@ -1,14 +1,50 @@
 [gd_scene format=3 uid="uid://fbodn7wsyu27"]
 
 [ext_resource type="PackedScene" uid="uid://c735kus687su7" path="res://scenes/characters/count.tscn" id="1_7y6o0"]
-[ext_resource type="PackedScene" uid="uid://bt37x0j3i2ab4" path="res://scenes/characters/DamageObject.tscn" id="2_87jo6"]
+[ext_resource type="Texture2D" uid="uid://i4exqckxyfv2" path="res://scenes/Assets/Hills Layer 01.png" id="1_fh32d"]
+[ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_yb8db"]
+[ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_lsjn3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1sea3"]
+size = Vector2(2632, 43)
 
 [node name="TestSceneCount" type="Node2D" unique_id=1573073600]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=664282604]
 position = Vector2(577, 322)
 
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=884511435]
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(470, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=379400823]
+position = Vector2(577, 329.00003)
+scale = Vector2(2.2539065, 2.5703127)
+texture = ExtResource("1_fh32d")
+region_rect = Rect2(416, 200, 0, 0)
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1632384257]
+scroll_scale = Vector2(0.5, 1)
+repeat_size = Vector2(500, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1710682887]
+position = Vector2(577, 329.00003)
+scale = Vector2(2.2539065, 2.5703127)
+texture = ExtResource("2_yb8db")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1499632576]
+repeat_size = Vector2(500, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1846581912]
+position = Vector2(577, 329.00003)
+scale = Vector2(2.2539065, 2.5703127)
+texture = ExtResource("3_lsjn3")
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1269033777]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -22,6 +58,7 @@ size_flags_vertical = 3
 color = Color(0.8795402, 0.9499598, 0.97089094, 1)
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=477053959]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -36,7 +73,7 @@ size_flags_vertical = 3
 color = Color(0.17478606, 0.36171925, 0.15984172, 1)
 
 [node name="Count" parent="." unique_id=314943667 instance=ExtResource("1_7y6o0")]
-position = Vector2(1082.9999, 580.99994)
+position = Vector2(1078, 595.00006)
 
 [node name="Timer_Label" type="RichTextLabel" parent="." unique_id=1394650276]
 custom_minimum_size = Vector2(100, 0)
@@ -53,5 +90,8 @@ scroll_active = false
 [node name="Timer" type="Timer" parent="." unique_id=1740993894]
 autostart = true
 
-[node name="DamageObject" parent="." unique_id=1362321639 instance=ExtResource("2_87jo6")]
-position = Vector2(939, 541)
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=652948919]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=540605790]
+position = Vector2(797, 636.5)
+shape = SubResource("RectangleShape2D_1sea3")

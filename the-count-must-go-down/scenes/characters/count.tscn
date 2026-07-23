@@ -9,5 +9,5 @@ scale = Vector2(36.245743, 38.146515)
 texture = SubResource("PlaceholderTexture2D_1sea3")
 script = ExtResource("1_apauj")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=755679834]
+[node name="SpawnPointRocks" type="Node2D" parent="." unique_id=755679834]
 position = Vector2(-2.0140295, -1.110223e-16)
