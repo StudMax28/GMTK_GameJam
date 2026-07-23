@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bu8u1a3fhlh4s"]
+
+[ext_resource type="Script" uid="uid://3wid7lyjvcfy" path="res://scenes/projectiles/pitchfork.gd" id="1_s4nix"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y3rot"]
+size = Vector2(40, 6)
+
+[node name="Pitchfork" type="Area2D" unique_id=447565783]
+script = ExtResource("1_s4nix")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=866132914]
+offset_left = -20.0
+offset_top = -3.0
+offset_right = 20.0
+offset_bottom = 3.0
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1996433528]
+offset_left = 11.0
+offset_top = -2.0000002
+offset_right = 32.173134
+offset_bottom = 3.9999998
+rotation = -0.20229441
+scale = Vector2(1, 0.36301458)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1003941769]
+offset_left = 11.0
+offset_top = -1.0
+offset_right = 32.173134
+offset_bottom = 5.0
+rotation = -0.021327287
+scale = Vector2(1, 0.36301458)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=2054367714]
+offset_left = 11.0
+offset_top = -1.0
+offset_right = 32.173134
+offset_bottom = 5.0
+rotation = 0.20575717
+scale = Vector2(1, 0.36301458)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2093489468]
+shape = SubResource("RectangleShape2D_y3rot")
