@@ -5,16 +5,57 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y3rot"]
 size = Vector2(40, 6)
 
+[sub_resource type="Animation" id="Animation_s4nix"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jsai8"]
+resource_name = "flutter"
+length = 0.19999999999999998
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2(0, 2), Vector2(0, 0), Vector2(0, -2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r4ujx"]
+_data = {
+&"RESET": SubResource("Animation_s4nix"),
+&"flutter": SubResource("Animation_jsai8")
+}
+
 [node name="Pitchfork" type="Area2D" unique_id=447565783]
 script = ExtResource("1_s4nix")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=866132914]
+[node name="Node2D" type="Node2D" parent="." unique_id=129847585]
+position = Vector2(0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=866132914]
 offset_left = -20.0
 offset_top = -3.0
 offset_right = 20.0
 offset_bottom = 3.0
 
-[node name="ColorRect2" type="ColorRect" parent="." unique_id=1996433528]
+[node name="ColorRect2" type="ColorRect" parent="Node2D" unique_id=1996433528]
 offset_left = 11.0
 offset_top = -2.0000002
 offset_right = 32.173134
@@ -22,7 +63,7 @@ offset_bottom = 3.9999998
 rotation = -0.20229441
 scale = Vector2(1, 0.36301458)
 
-[node name="ColorRect3" type="ColorRect" parent="." unique_id=1003941769]
+[node name="ColorRect3" type="ColorRect" parent="Node2D" unique_id=1003941769]
 offset_left = 11.0
 offset_top = -1.0
 offset_right = 32.173134
@@ -30,7 +71,7 @@ offset_bottom = 5.0
 rotation = -0.021327287
 scale = Vector2(1, 0.36301458)
 
-[node name="ColorRect4" type="ColorRect" parent="." unique_id=2054367714]
+[node name="ColorRect4" type="ColorRect" parent="Node2D" unique_id=2054367714]
 offset_left = 11.0
 offset_top = -1.0
 offset_right = 32.173134
@@ -40,3 +81,7 @@ scale = Vector2(1, 0.36301458)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2093489468]
 shape = SubResource("RectangleShape2D_y3rot")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=784783145]
+libraries/ = SubResource("AnimationLibrary_r4ujx")
+autoplay = &"flutter"
