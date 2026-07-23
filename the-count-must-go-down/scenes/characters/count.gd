@@ -7,6 +7,7 @@ extends Node
 @onready var links_texture_progress_bar_3: TextureProgressBar = $"../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Links_TextureProgressBar3"
 @onready var rechts_texture_progress_bar_4: TextureProgressBar = $"../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Rechts_TextureProgressBar4"
 
+
 const DAMAGE_OBJECT = preload("uid://bt37x0j3i2ab4")
 const CoolDown_A_1_Max = 1.0
 const CoolDown_A_2_Max = 2.0
