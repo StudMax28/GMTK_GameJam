@@ -5,12 +5,103 @@
 [ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_yb8db"]
 [ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_lsjn3"]
 [ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob/mob.tscn" id="5_fh32d"]
+[ext_resource type="Script" uid="uid://nn3iam67uwip" path="res://scenes/game_objects/timer.gd" id="5_srrlh"]
 [ext_resource type="Texture2D" uid="uid://mv32l62k5up1" path="res://scenes/Assets/Pfeil-Oben.png" id="6_6a4ci"]
 [ext_resource type="Texture2D" uid="uid://byxi3u1c22okc" path="res://scenes/Assets/Pfeil-Unten.png" id="7_6a4ci"]
 [ext_resource type="Texture2D" uid="uid://vy2ej34vaia5" path="res://scenes/Assets/Pfeil-Links.png" id="8_srrlh"]
 [ext_resource type="Texture2D" uid="uid://dxna254nlkths" path="res://scenes/Assets/Pfeil-Rechts.png" id="9_ammj5"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fh32d"]
+
+[sub_resource type="Animation" id="Animation_upmo2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Timer_Label:theme_override_colors/default_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Timer_Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_elqhd"]
+resource_name = "addTime"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Timer_Label:theme_override_colors/default_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(2.0936877e-06, 0.6479697, 0.16547444, 1), Color(2.0936877e-06, 0.6479697, 0.16547444, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Timer_Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.70000005, 0.8, 0.90000004, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2)]
+}
+
+[sub_resource type="Animation" id="Animation_l87c0"]
+resource_name = "reduceTime"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Timer_Label:theme_override_colors/default_color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.9666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0, 0, 1), Color(1, 0, 0, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Timer_Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.70000005, 0.8, 0.90000004, 1, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2), Vector2(1, 1), Vector2(1.2, 1.2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_srrlh"]
+_data = {
+&"RESET": SubResource("Animation_upmo2"),
+&"addTime": SubResource("Animation_elqhd"),
+&"reduceTime": SubResource("Animation_l87c0")
+}
 
 [node name="TestSceneCount" type="Node2D" unique_id=1573073600]
 
@@ -89,11 +180,16 @@ rotation = -1.5707964
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=1438426810]
 shape = SubResource("WorldBoundaryShape2D_fh32d")
 
+[node name="Timer" type="Timer" parent="." unique_id=1059906075]
+one_shot = true
+autostart = true
+script = ExtResource("5_srrlh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Timer" unique_id=1205035401]
+libraries/ = SubResource("AnimationLibrary_srrlh")
+
 [node name="Count" parent="." unique_id=314943667 instance=ExtResource("1_7y6o0")]
 position = Vector2(1080, 588)
-
-[node name="Timer" type="Timer" parent="." unique_id=1849516795]
-autostart = true
 
 [node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("5_fh32d")]
 position = Vector2(198, 208)
@@ -146,6 +242,7 @@ size_flags_vertical = 4
 custom_minimum_size = Vector2(70, 70)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
+step = 0.1
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("6_6a4ci")
@@ -158,6 +255,7 @@ tint_progress = Color(0.46407622, 0.14449224, 0.6734466, 1)
 custom_minimum_size = Vector2(70, 70)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
+step = 0.1
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("7_6a4ci")
@@ -170,6 +268,7 @@ tint_progress = Color(0.46407622, 0.14449224, 0.6734466, 1)
 custom_minimum_size = Vector2(70, 70)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
+step = 0.1
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("8_srrlh")
@@ -182,6 +281,7 @@ tint_progress = Color(0.46407622, 0.14449224, 0.6734466, 1)
 custom_minimum_size = Vector2(70, 70)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
+step = 0.1
 fill_mode = 3
 nine_patch_stretch = true
 texture_under = ExtResource("9_ammj5")
