@@ -16,20 +16,20 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Count_Attack_1"):
 		gravity_on = false
 		shoot(Vector2.LEFT,1, false)
-		timer.start(timer.time_left + 10.0)
+		#timer.start(timer.time_left - 1.0)
 	elif Input.is_action_just_pressed("Count_Attack_2"):
 		var richtung_links_oben = Vector2(-1, -1).normalized()
 		gravity_on = true
 		shoot(richtung_links_oben,1, false)
-		timer.start(timer.time_left + 10.0)
+		timer.start(timer.time_left - 2.0)
 	elif Input.is_action_just_pressed("Count_Attack_3"):
 		var richtung_links_oben = Vector2(-1, -1).normalized()
 		gravity_on = true
 		shoot(richtung_links_oben,3, false)
-		timer.start(timer.time_left + 20.0)
+		timer.start(timer.time_left - 6.0)
 	elif Input.is_action_just_pressed("Count_Attack_4"):
 		gravity_on = false
-		timer.start(timer.time_left + 10.0)
+		timer.start(timer.time_left - 4.0)
 		shoot(Vector2.LEFT,1, true)
 	if timer.time_left > 300:
 		get_tree().paused = true

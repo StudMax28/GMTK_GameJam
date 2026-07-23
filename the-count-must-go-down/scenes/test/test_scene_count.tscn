@@ -6,89 +6,89 @@
 [ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_lsjn3"]
 [ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob/mob.tscn" id="5_fh32d"]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yb8db"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fh32d"]
 
 [node name="TestSceneCount" type="Node2D" unique_id=1573073600]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=815648221]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1097963055]
 position = Vector2(578, 324)
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=865892254]
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1341441647]
 scroll_scale = Vector2(0.3, 1)
 scroll_offset = Vector2(0.3, 0)
 repeat_size = Vector2(470, 0)
 autoscroll = Vector2(-10, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=804403837]
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=2003111778]
 position = Vector2(577, 329.00003)
 scale = Vector2(2.2539065, 2.5703127)
 texture = ExtResource("1_fh32d")
 region_rect = Rect2(416, 200, 0, 0)
 
-[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1935230278]
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=342151782]
 scroll_scale = Vector2(0.5, 1)
 scroll_offset = Vector2(0.5, 0)
 repeat_size = Vector2(500, 0)
 autoscroll = Vector2(-20, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1499675174]
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=404602636]
 position = Vector2(577, 329.00003)
 scale = Vector2(2.2539065, 2.5703127)
 texture = ExtResource("2_yb8db")
 
-[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=889826503]
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=770096017]
 scroll_offset = Vector2(1, 0)
 repeat_size = Vector2(500, 0)
 autoscroll = Vector2(-90, 0)
 repeat_times = 3
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=2115385871]
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1087124109]
 position = Vector2(577, 329.00003)
 scale = Vector2(2.2539065, 2.5703127)
 texture = ExtResource("3_lsjn3")
 
-[node name="World Boundaries" type="Node" parent="." unique_id=1609938147]
+[node name="World Boundaries" type="Node" parent="." unique_id=810052047]
 
-[node name="Lower Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1400778754]
+[node name="Lower Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1505288524]
 position = Vector2(0, 616)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Lower Bound" unique_id=1677850464]
-shape = SubResource("WorldBoundaryShape2D_yb8db")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Lower Bound" unique_id=675929235]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
 
-[node name="Left Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1044462306]
+[node name="Left Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1909319341]
 position = Vector2(0, 644)
 rotation = 1.5707964
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Left Bound" unique_id=1521890537]
-shape = SubResource("WorldBoundaryShape2D_yb8db")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Left Bound" unique_id=713701922]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
 
-[node name="Upper Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1358451903]
+[node name="Upper Bound" type="StaticBody2D" parent="World Boundaries" unique_id=238421094]
 position = Vector2(1155, 0)
 rotation = 3.1415925
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Upper Bound" unique_id=2081351858]
-shape = SubResource("WorldBoundaryShape2D_yb8db")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Upper Bound" unique_id=985472484]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
 
-[node name="Right Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1981890824]
+[node name="Right Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1877808480]
 position = Vector2(1155, 0)
 rotation = -1.5707964
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Right Bound" unique_id=799630839]
-shape = SubResource("WorldBoundaryShape2D_yb8db")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Right Bound" unique_id=766844967]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
 
-[node name="Count Bound" type="StaticBody2D" parent="World Boundaries" unique_id=2127848075]
+[node name="Count Bound" type="StaticBody2D" parent="World Boundaries" unique_id=749229373]
 position = Vector2(866, 0)
 rotation = -1.5707964
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=1575602405]
-shape = SubResource("WorldBoundaryShape2D_yb8db")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=1438426810]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
 
 [node name="Count" parent="." unique_id=314943667 instance=ExtResource("1_7y6o0")]
 position = Vector2(1080, 588)
 
-[node name="Timer_Label" type="RichTextLabel" parent="." unique_id=2046346281]
+[node name="Timer_Label" type="RichTextLabel" parent="." unique_id=828410325]
 custom_minimum_size = Vector2(100, 0)
 offset_left = 1018.0
 offset_top = 34.0
@@ -100,8 +100,22 @@ text = "03:00"
 fit_content = true
 scroll_active = false
 
-[node name="Timer" type="Timer" parent="." unique_id=1543729961]
+[node name="Timer" type="Timer" parent="." unique_id=1849516795]
 autostart = true
 
 [node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("5_fh32d")]
-position = Vector2(147, 165)
+position = Vector2(198, 208)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=311636537]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=601090988]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/MarginContainer" unique_id=585298994]
+layout_mode = 2
