@@ -52,12 +52,13 @@ func _physics_process(delta: float) -> void:
 
 func _on_hit_area_area_entered(area: Area2D) -> void:
 	if area is DamageObject:
+		animation_player.play("hit")
 		area.destroy()
 		if members.get_child_count() > 0:
 			var current_member = members.get_child(0)
 			current_member.reparent(self)
 			current_member.launch()
-			animation_player.play("hit")
+			
 	
 	if members.get_child_count() == 1:
 		single_collider.process_mode = Node.PROCESS_MODE_INHERIT
