@@ -3,14 +3,21 @@ extends CharacterBody2D
 @onready var members: Node2D = $Members
 
 
+
 @export var movement_component: MovementComponent
 @export var attack_component: AttackComponent
+
+@onready var multi_collider: CollisionShape2D = $HitArea/MultiCollider
+@onready var single_collider: CollisionShape2D = $HitArea/SingleCollider
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
 @export var gravity := 1200.0
 @export var fall_multiplier := 2.0
 @export var low_jump_multiplier := 3.0
 @export var max_fall_speed := 900.0
+
+signal has_died
 
 
 
@@ -41,3 +48,21 @@ func _physics_process(delta: float) -> void:
 		velocity.y = min(velocity.y, max_fall_speed)
 
 	move_and_slide()
+
+
+func _on_hit_area_area_entered(area: Area2D) -> void:
+	if area is DamageObject:
+		area.destroy()
+		if members.get_child_count() > 0:
+			var current_member = members.get_child(0)
+			current_member.reparent(self)
+			current_member.launch()
+			animation_player.play("hit")
+	
+	if members.get_child_count() == 1:
+		single_collider.process_mode = Node.PROCESS_MODE_INHERIT
+		multi_collider.queue_free()
+	
+	if members.get_child_count() == 0:
+		has_died.emit()
+		queue_free()
