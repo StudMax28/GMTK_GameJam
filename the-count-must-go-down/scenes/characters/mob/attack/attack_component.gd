@@ -15,7 +15,7 @@ func attack() -> void:
 		return
 
 	var _projectile = projectile.instantiate()
-	_projectile.global_position = self.get_parent().global_position
+	_projectile.global_position = self.global_position
 	get_tree().current_scene.add_child(_projectile)
 	attack_timer.start()
 	

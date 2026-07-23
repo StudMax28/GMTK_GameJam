@@ -1,13 +1,55 @@
 [gd_scene format=3 uid="uid://dgr5amgew248i"]
 
 [ext_resource type="Texture2D" uid="uid://bsbg6e0cknjty" path="res://icon.svg" id="1_1pvc5"]
+[ext_resource type="Script" uid="uid://baxn1p3gkr8qp" path="res://scenes/characters/mob/mob_member.gd" id="1_exgos"]
 
 [sub_resource type="Animation" id="Animation_exgos"]
 length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_uv3mr"]
+resource_name = "die"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.283185307179586]
+}
 
 [sub_resource type="Animation" id="Animation_1pvc5"]
 resource_name = "move"
-length = 0.19999999999999998
+length = 0.2
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -19,7 +61,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [-0.034906585, 0.0, 0.034906585]
+"values": [-0.05235987755982989, 0.0, 0.05235987755982989]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -37,13 +79,14 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_exgos"]
 _data = {
 &"RESET": SubResource("Animation_exgos"),
+&"die": SubResource("Animation_uv3mr"),
 &"move": SubResource("Animation_1pvc5")
 }
 
 [node name="MobMember" type="Node2D" unique_id=1208650912]
+script = ExtResource("1_exgos")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256158563]
-position = Vector2(0, -0.5251445)
 texture = ExtResource("1_1pvc5")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=190107715]

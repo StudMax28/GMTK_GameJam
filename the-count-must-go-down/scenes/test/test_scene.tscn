@@ -99,3 +99,6 @@ autostart = true
 
 [node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("1_wvq6k")]
 position = Vector2(198, 208)
+
+[node name="Mob" parent="Mob" unique_id=553038578 instance=ExtResource("1_wvq6k")]
+position = Vector2(198, 208)
