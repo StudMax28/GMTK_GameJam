@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://fbodn7wsyu27"]
+
+[ext_resource type="PackedScene" uid="uid://c735kus687su7" path="res://scenes/characters/count.tscn" id="1_7y6o0"]
+[ext_resource type="PackedScene" uid="uid://bt37x0j3i2ab4" path="res://scenes/characters/DamageObject.tscn" id="2_87jo6"]
+
+[node name="TestSceneCount" type="Node2D" unique_id=1573073600]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=664282604]
+position = Vector2(577, 322)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1269033777]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(115.37758, 64.77205)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.8795402, 0.9499598, 0.97089094, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=477053959]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 599.99994
+offset_right = 10.0
+offset_bottom = 609.99994
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(115.37758, 5.77206)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.17478606, 0.36171925, 0.15984172, 1)
+
+[node name="Count" parent="." unique_id=314943667 instance=ExtResource("1_7y6o0")]
+position = Vector2(1082.9999, 580.99994)
+
+[node name="Timer_Label" type="RichTextLabel" parent="." unique_id=1394650276]
+custom_minimum_size = Vector2(100, 0)
+offset_left = 1018.0
+offset_top = 34.0
+offset_right = 1118.0
+offset_bottom = 74.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 28
+text = "03:00"
+fit_content = true
+scroll_active = false
+
+[node name="Timer" type="Timer" parent="." unique_id=1740993894]
+autostart = true
+
+[node name="DamageObject" parent="." unique_id=1362321639 instance=ExtResource("2_87jo6")]
+position = Vector2(939, 541)
