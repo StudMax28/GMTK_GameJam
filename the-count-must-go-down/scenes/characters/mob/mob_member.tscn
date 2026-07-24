@@ -2,6 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://bsbg6e0cknjty" path="res://icon.svg" id="1_1pvc5"]
 [ext_resource type="Script" uid="uid://baxn1p3gkr8qp" path="res://scenes/characters/mob/mob_member.gd" id="1_exgos"]
+[ext_resource type="AudioStream" uid="uid://ciay8jbrs2s7o" path="res://scenes/Assets/audio/sfx/voices/scream_1.mp3" id="2_jnnis"]
+[ext_resource type="AudioStream" uid="uid://den75m3404inw" path="res://scenes/Assets/audio/sfx/voices/scream_2.mp3" id="3_68d5k"]
+[ext_resource type="AudioStream" uid="uid://h7t37imdd8h2" path="res://scenes/Assets/audio/sfx/voices/scream_3.mp3" id="4_uenlt"]
 
 [sub_resource type="Animation" id="Animation_exgos"]
 length = 0.001
@@ -49,7 +52,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_1pvc5"]
 resource_name = "move"
-length = 0.2
+length = 0.13333334
 loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -58,10 +61,10 @@ tracks/0/path = NodePath("Sprite2D:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2),
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [-0.05235987755982989, 0.0, 0.05235987755982989]
+"values": [-0.08726646259971647, 0.0, 0.08726646259971647]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -70,10 +73,10 @@ tracks/1/path = NodePath("Sprite2D:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.099999994, 0.19999999),
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(0, -1), Vector2(0, 0), Vector2(0, -1)]
+"values": [Vector2(0, -5), Vector2(0, 0), Vector2(0, -5)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_exgos"]
@@ -85,6 +88,7 @@ _data = {
 
 [node name="MobMember" type="Node2D" unique_id=1208650912]
 script = ExtResource("1_exgos")
+sounds = Array[AudioStream]([ExtResource("2_jnnis"), ExtResource("3_68d5k"), ExtResource("4_uenlt")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256158563]
 texture = ExtResource("1_1pvc5")
@@ -92,3 +96,6 @@ texture = ExtResource("1_1pvc5")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=190107715]
 libraries/ = SubResource("AnimationLibrary_exgos")
 autoplay = &"move"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1905759961]
+volume_db = 10.0

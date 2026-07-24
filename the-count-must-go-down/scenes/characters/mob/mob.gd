@@ -12,7 +12,7 @@ extends CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
-@export var gravity := 1200.0
+@export var gravity := 1400.0
 @export var fall_multiplier := 2.0
 @export var low_jump_multiplier := 3.0
 @export var max_fall_speed := 900.0
@@ -69,4 +69,3 @@ func _on_hit_area_area_entered(area: Area2D) -> void:
 	
 	if members.get_child_count() == 0:
 		has_died.emit()
-		queue_free()
