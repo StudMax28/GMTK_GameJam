@@ -17,4 +17,8 @@ func _process(delta: float) -> void:
 
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_packed(preload("uid://dhffa6p4hbsox"))
+	get_tree().change_scene_to_packed(load("uid://dhffa6p4hbsox"))
+
+
+func _on_credits_pressed() -> void:
+	get_tree().change_scene_to_packed(load("res://scenes/game_screens/credits/credits.tscn"))

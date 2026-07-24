@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://vy2ej34vaia5" path="res://scenes/Assets/Pfeil-Links.png" id="9_f5gst"]
 [ext_resource type="Texture2D" uid="uid://dxna254nlkths" path="res://scenes/Assets/Pfeil-Rechts.png" id="10_ktudl"]
 [ext_resource type="VideoStream" uid="uid://c158bf8shmuii" path="res://scenes/Assets/video/film_overlay_2_cropped.ogv" id="11_7xtry"]
+[ext_resource type="AudioStream" uid="uid://cdw6pd4wagxjs" path="res://scenes/Assets/audio/sfx/film reel/film_reel_loop.mp3" id="12_x44rx"]
 
 [sub_resource type="Environment" id="Environment_x44rx"]
 background_mode = 3
@@ -268,5 +269,10 @@ stream = ExtResource("11_7xtry")
 autoplay = true
 expand = true
 loop = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1853860794]
+stream = ExtResource("12_x44rx")
+volume_db = 4.0
+autoplay = true
 
 [connection signal="has_attacked" from="Mob" to="Timer" method="_on_mob_has_attacked"]
