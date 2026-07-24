@@ -23,6 +23,7 @@ var cooldown_attack_4 := 0.0
 
 var can_trashtalk: bool = true
 @onready var trashtalk_timer: Timer = $AudioStreamPlayer2D/TrashtalkTimer
+var trashtalk_counter: bool = false
 
 
 func _ready() -> void:
@@ -88,6 +89,8 @@ func _physics_process(delta: float) -> void:
 		GameManager.mob_win()
 	if Input.is_action_just_pressed("count_trashtalk") && can_trashtalk:
 		trashtalk()
+		if trashtalk_counter:
+			timer.add_time(10.0)
 
 
 func shoot(direction: Vector2, count: int, should_rotate: bool):
@@ -122,3 +125,9 @@ func trashtalk():
 
 func _on_timer_timeout() -> void:
 	can_trashtalk = true
+
+
+func _on_mob_got_hit() -> void:
+	trashtalk_counter = true
+	await get_tree().create_timer(1).timeout
+	trashtalk_counter = false

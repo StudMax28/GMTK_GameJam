@@ -272,4 +272,5 @@ stream = ExtResource("12_x44rx")
 volume_db = 4.0
 autoplay = true
 
+[connection signal="got_hit" from="Mob" to="Count" method="_on_mob_got_hit"]
 [connection signal="has_attacked" from="Mob" to="Timer" method="_on_mob_has_attacked"]
