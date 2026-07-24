@@ -34,8 +34,9 @@ func _physics_process(delta: float) -> void:
 		)
 
 	if attack_component != null and attack_pressed:
-		attack_component.attack()
-		has_attacked.emit()
+		if attack_component.attack():
+			has_attacked.emit()
+		
 		
 
 	if !is_on_floor():
