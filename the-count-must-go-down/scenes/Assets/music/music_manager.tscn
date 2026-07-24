@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bm0sm2i8n7rqx"]
+
+[ext_resource type="Script" uid="uid://4ew8fotex7og" path="res://scenes/Assets/music/music_manager.gd" id="1_musmgr"]
+[ext_resource type="AudioStream" uid="uid://b4da4kry2hn67" path="res://scenes/Assets/music/count_ragtime_loop.mp3" id="2_stream"]
+
+[node name="MusicManager" type="AudioStreamPlayer" unique_id=1920685981]
+stream = ExtResource("2_stream")
+volume_db = -6.0
+script = ExtResource("1_musmgr")

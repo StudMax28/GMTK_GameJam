@@ -103,7 +103,7 @@ _data = {
 &"reduceTime": SubResource("Animation_l87c0")
 }
 
-[node name="TestSceneCount" type="Node2D" unique_id=1573073600]
+[node name="TestScene" type="Node2D" unique_id=1573073600]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1097963055]
 position = Vector2(578, 324)
