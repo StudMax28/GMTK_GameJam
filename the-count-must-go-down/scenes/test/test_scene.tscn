@@ -15,6 +15,7 @@
 [sub_resource type="Environment" id="Environment_x44rx"]
 background_mode = 3
 adjustment_enabled = true
+adjustment_contrast = 1.25
 adjustment_saturation = 0.0
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fh32d"]
@@ -129,7 +130,7 @@ rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_fh32d")
 
 [node name="Count Bound" type="StaticBody2D" parent="World Boundaries" unique_id=749229373]
-position = Vector2(866, 0)
+position = Vector2(974, 0)
 rotation = -1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=1438426810]
@@ -154,7 +155,7 @@ rechts_texture_progress_bar_4 = NodePath("../CanvasLayer/MarginContainer/MarginC
 time_bar = NodePath("../CanvasLayer/MarginContainer/TimeBar")
 
 [node name="Mob" parent="." unique_id=1826549666 node_paths=PackedStringArray("timer") instance=ExtResource("1_wvq6k")]
-position = Vector2(203, 569)
+position = Vector2(175.00002, 591)
 timer = NodePath("../Timer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2052835350]
