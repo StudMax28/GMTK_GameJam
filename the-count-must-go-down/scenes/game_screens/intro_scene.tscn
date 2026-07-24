@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dhffa6p4hbsox"]
+
+[ext_resource type="Script" uid="uid://c7lq0qgrnubap" path="res://scenes/game_screens/intro_scene.gd" id="1_cyiki"]
+[ext_resource type="VideoStream" uid="uid://4370whrk78vb" path="res://scenes/Assets/video/film_reel_intro.ogv" id="2_8viqp"]
+
+[node name="IntroScene" type="Node2D" unique_id=1706774591]
+script = ExtResource("1_cyiki")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=760216054]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer" unique_id=937564197]
+offset_left = -216.51245
+offset_top = -122.0
+offset_right = 1366.5125
+offset_bottom = 770.0
+stream = ExtResource("2_8viqp")
+autoplay = true
+expand = true
+
+[connection signal="finished" from="CanvasLayer/VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
