@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 @export var movement_component: MovementComponent
 @export var attack_component: AttackComponent
+@export var timer: Timer
 
 @onready var multi_collider: CollisionShape2D = $HitArea/MultiCollider
 @onready var single_collider: CollisionShape2D = $HitArea/SingleCollider
@@ -32,8 +33,8 @@ func _physics_process(delta: float) -> void:
 		velocity = movement_component.apply_movement(
 			velocity, direction, jump_pressed, is_on_floor(), delta
 		)
-
-	if attack_component != null and attack_pressed:
+		
+	if attack_component != null and attack_pressed and timer.time_left + GameManager.Cost_Pitchfolk < GameManager.max_time:
 		attack_component.attack()
 		has_attacked.emit()
 		

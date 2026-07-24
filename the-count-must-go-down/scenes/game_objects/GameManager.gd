@@ -11,5 +11,7 @@ const Cost_A_3 = 7.0
 const Cost_A_4 = 5.0
 const Cost_Pitchfolk = 7.0
 
+const count_max_A_4 = 5
+
 const start_time = 180.0
 const max_time = 300.0

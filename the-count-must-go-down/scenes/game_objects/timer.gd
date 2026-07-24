@@ -7,8 +7,7 @@ func reduce_time(seconds: float):
 		self.stop()
 		self.wait_time -= seconds
 		self.start()
-		animation_player.play("reduceTime")
-		
+		animation_player.play("reduceTime")		
 	else:
 		self.stop()
 		emit_signal("timeout")	
@@ -21,4 +20,4 @@ func add_time(seconds: float):
 	animation_player.play("addTime")
 
 func _on_mob_has_attacked() -> void:
-	add_time(10)
+	add_time(GameManager.Cost_Pitchfolk)
