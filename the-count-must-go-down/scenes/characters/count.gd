@@ -12,6 +12,7 @@ extends Node
 @export_group("SFX")
 @export var sounds: Array[AudioStream] = []
 @onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var swipe_player: AnimationPlayer = $"../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/SwipePlayer"
 
 const DAMAGE_OBJECT = preload("uid://bt37x0j3i2ab4")
 
@@ -37,6 +38,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if cooldown_attack_1 > 0.0:
 		cooldown_attack_1 -= delta		
+		#if cooldown_attack_1 <= 0.0:
+		#	cooldown_attack_1 = 0.0
+		#	swipe_player.play("swipe_links")
 	links_texture_progress_bar_3.value = GameManager.CoolDown_A_1_Max - cooldown_attack_1
 	if cooldown_attack_2 > 0.0:
 		cooldown_attack_2 -= delta

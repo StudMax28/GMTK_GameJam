@@ -54,6 +54,71 @@ expand_margin_bottom = 5.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7xtry"]
 bg_color = Color(0.33333334, 0.34509805, 0.36078432, 1)
 
+[sub_resource type="Animation" id="Animation_f5gst"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Oben_TextureProgressBar:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Links_TextureProgressBar3:material:shader_parameter/progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ktudl"]
+resource_name = "swipe"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Oben_TextureProgressBar:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.10000001639132]
+}
+
+[sub_resource type="Animation" id="Animation_eo0ll"]
+resource_name = "swipe_links"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Links_TextureProgressBar3:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.10000002384186]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eo0ll"]
+_data = {
+&"RESET": SubResource("Animation_f5gst"),
+&"swipe": SubResource("Animation_ktudl"),
+&"swipe_links": SubResource("Animation_eo0ll")
+}
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f5gst"]
 blend_mode = 3
 
@@ -253,6 +318,9 @@ texture_progress = ExtResource("10_ktudl")
 tint_under = Color(1, 1, 1, 0.5372549)
 tint_over = Color(1, 1, 1, 0.26666668)
 tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+
+[node name="SwipePlayer" type="AnimationPlayer" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=792186375]
+libraries/ = SubResource("AnimationLibrary_eo0ll")
 
 [node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=1564478065]
 
