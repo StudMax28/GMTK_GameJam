@@ -2,13 +2,13 @@
 
 importer="mp3"
 type="AudioStreamMP3"
-uid="uid://cf3rmcdl0qisl"
-path="res://.godot/imported/Count_Voice_7.mp3-d280cfc4d52ea78bba47331f48128365.mp3str"
+uid="uid://cpybpxcj543iw"
+path="res://.godot/imported/count_voice_7.mp3-15e8d9af22db910af697106af88945be.mp3str"
 
 [deps]
 
-source_file="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_7.mp3"
-dest_files=["res://.godot/imported/Count_Voice_7.mp3-d280cfc4d52ea78bba47331f48128365.mp3str"]
+source_file="res://scenes/Assets/audio/sfx/voices_Count/count_voice_7.mp3"
+dest_files=["res://.godot/imported/count_voice_7.mp3-15e8d9af22db910af697106af88945be.mp3str"]
 
 [params]
 

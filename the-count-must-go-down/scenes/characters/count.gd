@@ -9,6 +9,12 @@ extends Node
 @export var max_time := 300.0
 @export var time_bar : ProgressBar
 
+@export_group("SFX")
+@export var sounds: Array[AudioStream] = []
+
+@onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
+
 
 const DAMAGE_OBJECT = preload("uid://bt37x0j3i2ab4")
 const CoolDown_A_1_Max = 1.0
@@ -109,3 +115,15 @@ func shoot(direction: Vector2, count: int, should_rotate: bool):
 		
 		get_parent().add_child(stone3)
 		
+
+func play_random_sound():
+	if sounds.is_empty():
+		return
+
+	audio_player.stream = sounds.pick_random()
+	audio_player.play()
+
+
+func _on_timer_timeout() -> void:
+	play_random_sound()
+	pass # Replace with function body.

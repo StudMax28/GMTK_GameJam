@@ -2,8 +2,6 @@ extends CharacterBody2D
 
 @onready var members: Node2D = $Members
 
-
-
 @export var movement_component: MovementComponent
 @export var attack_component: AttackComponent
 
