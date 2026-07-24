@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cvd4dhcwki3q4"]
 
 [ext_resource type="Texture2D" uid="uid://i4exqckxyfv2" path="res://scenes/Assets/Hills Layer 01.png" id="1_5te0a"]
+[ext_resource type="Script" uid="uid://cw7w0de5r550g" path="res://scenes/game_screens/start_menu/start_menu.gd" id="1_fsral"]
 [ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_2ve8d"]
 [ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_fsral"]
 [ext_resource type="VideoStream" uid="uid://c158bf8shmuii" path="res://scenes/Assets/video/film_overlay_2_cropped.ogv" id="4_2ve8d"]
@@ -15,6 +16,7 @@ adjustment_saturation = 0.0
 blend_mode = 3
 
 [node name="StartMenu" type="Node2D" unique_id=1536892463]
+script = ExtResource("1_fsral")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1270501210]
 environment = SubResource("Environment_f6l6y")
@@ -99,3 +101,5 @@ text = "Controls"
 layout_mode = 2
 text = "Credits
 "
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Start" to="." method="_on_start_pressed"]
