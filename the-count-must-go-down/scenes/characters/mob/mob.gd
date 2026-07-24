@@ -33,11 +33,12 @@ func _physics_process(delta: float) -> void:
 		velocity = movement_component.apply_movement(
 			velocity, direction, jump_pressed, is_on_floor(), delta
 		)
+
 		
 	if attack_component != null and attack_pressed and timer.time_left + GameManager.Cost_Pitchfolk < GameManager.max_time:
-		attack_component.attack()
-		has_attacked.emit()
-		
+		if attack_component.attack():
+			has_attacked.emit()
+
 
 	if !is_on_floor():
 		if velocity.y > 0:

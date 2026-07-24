@@ -10,13 +10,13 @@ extends Node2D
 func _ready() -> void:
 	attack_timer.wait_time = attack_speed
 
-func attack() -> void:
+func attack() -> bool:
 	if !attack_timer.is_stopped():
-		return
+		return false
 
 	var _projectile = projectile.instantiate()
 	_projectile.global_position = self.global_position
 	get_tree().current_scene.add_child(_projectile)
 	attack_timer.start()
-	
+	return true
 	
