@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c3gtswc7w33s1"]
+
+[ext_resource type="Script" uid="uid://dboypvbs0xt1g" path="res://scenes/game_screens/credits/credits.gd" id="1_o6n6e"]
+
+[node name="Controls" type="Node2D" unique_id=11323600]
+script = ExtResource("1_o6n6e")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385288105]
+
+[node name="Back" type="Button" parent="CanvasLayer" unique_id=1944249898]
+offset_left = 365.0
+offset_top = 539.0
+offset_right = 765.0
+offset_bottom = 570.0
+text = "Back"
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer" unique_id=1241714289]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 57.0
+offset_right = 200.0
+offset_bottom = 352.0
+grow_horizontal = 2
+text = "How to Play:
+
+\"The Count must go Down\" is a 2 player arcade game. Where one player controls the angry mob, that "
+wrap_mode = 1
+
+[connection signal="pressed" from="CanvasLayer/Back" to="." method="_on_back_pressed"]
