@@ -167,6 +167,9 @@ disable_mode = 2
 gravity_space_override = 1
 gravity = 75.0
 script = ExtResource("1_juyhj")
+speed_flying = 400.0
+gravity_min = 150.0
+gravity_max = 350.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1122247381]
 shape = SubResource("RectangleShape2D_13nmn")

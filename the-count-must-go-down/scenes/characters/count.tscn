@@ -11,4 +11,4 @@ script = ExtResource("1_apauj")
 spawn_point_rocks = NodePath("SpawnPointRocks")
 
 [node name="SpawnPointRocks" type="Node2D" parent="." unique_id=755679834]
-position = Vector2(-2.0140295, -1.110223e-16)
+position = Vector2(-1.1863463, -6.617445e-24)

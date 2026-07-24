@@ -103,6 +103,21 @@ _data = {
 &"reduceTime": SubResource("Animation_l87c0")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srrlh"]
+bg_color = Color(0.8666667, 0.88235295, 0.88235295, 0.6)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.78819084, 0.7817958, 0.7644096, 1)
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ammj5"]
+bg_color = Color(0.92941177, 0.8627451, 0.654902, 0.9490196)
+
 [node name="TestSceneCount" type="Node2D" unique_id=1573073600]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1097963055]
@@ -136,7 +151,7 @@ texture = ExtResource("2_yb8db")
 [node name="Parallax2D3" type="Parallax2D" parent="." unique_id=770096017]
 scroll_offset = Vector2(1, 0)
 repeat_size = Vector2(500, 0)
-autoscroll = Vector2(-90, 0)
+autoscroll = Vector2(-200, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1087124109]
@@ -180,16 +195,17 @@ rotation = -1.5707964
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=1438426810]
 shape = SubResource("WorldBoundaryShape2D_fh32d")
 
-[node name="Timer" type="Timer" parent="." unique_id=1059906075]
+[node name="Timer" type="Timer" parent="." unique_id=1059906075 node_paths=PackedStringArray("time_bar")]
 wait_time = 180.0
 one_shot = true
 autostart = true
 script = ExtResource("5_srrlh")
+time_bar = NodePath("../CanvasLayer/MarginContainer/TimeBar")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Timer" unique_id=1205035401]
 libraries/ = SubResource("AnimationLibrary_srrlh")
 
-[node name="Count" parent="." unique_id=314943667 node_paths=PackedStringArray("timer_label", "timer", "oben_texture_progress_bar", "unten_texture_progress_bar_2", "links_texture_progress_bar_3", "rechts_texture_progress_bar_4") instance=ExtResource("1_7y6o0")]
+[node name="Count" parent="." unique_id=314943667 node_paths=PackedStringArray("timer_label", "timer", "oben_texture_progress_bar", "unten_texture_progress_bar_2", "links_texture_progress_bar_3", "rechts_texture_progress_bar_4", "time_bar") instance=ExtResource("1_7y6o0")]
 position = Vector2(1080, 588)
 timer_label = NodePath("../CanvasLayer/MarginContainer/MarginContainer/Timer_Label")
 timer = NodePath("../Timer")
@@ -197,9 +213,11 @@ oben_texture_progress_bar = NodePath("../CanvasLayer/MarginContainer/MarginConta
 unten_texture_progress_bar_2 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Unten_TextureProgressBar2")
 links_texture_progress_bar_3 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Links_TextureProgressBar3")
 rechts_texture_progress_bar_4 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Rechts_TextureProgressBar4")
+time_bar = NodePath("../CanvasLayer/MarginContainer/TimeBar")
 
 [node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("5_fh32d")]
 position = Vector2(203, 569)
+scale = Vector2(2, 2)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=311636537]
 
@@ -216,10 +234,12 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 0
 
-[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/MarginContainer" unique_id=154343735]
-custom_minimum_size = Vector2(0, 30)
-custom_maximum_size = Vector2(-1, 30)
+[node name="TimeBar" type="ProgressBar" parent="CanvasLayer/MarginContainer" unique_id=154343735]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_srrlh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ammj5")
 step = 1.0
 value = 50.0
 rounded = true
@@ -227,7 +247,7 @@ show_percentage = false
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=433341725]
 layout_mode = 2
-theme_override_constants/margin_top = 30
+theme_override_constants/margin_top = 60
 
 [node name="Timer_Label" type="RichTextLabel" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=828410325]
 custom_minimum_size = Vector2(100, 0)

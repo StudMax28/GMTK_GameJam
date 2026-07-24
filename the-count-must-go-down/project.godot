@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-MusicManager="*res://scenes/Assets/music/music_manager.tscn"
+MusicManager="res://scenes/Assets/music/music_manager.tscn"
 
 [display]
 
