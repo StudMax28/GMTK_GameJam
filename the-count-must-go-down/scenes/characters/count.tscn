@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://c735kus687su7"]
 
 [ext_resource type="Script" uid="uid://fgn8geesxkl8" path="res://scenes/characters/count.gd" id="1_apauj"]
+[ext_resource type="AudioStream" uid="uid://bttcu0s117ucp" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_1.mp3" id="2_wbpal"]
+[ext_resource type="AudioStream" uid="uid://crfe6mkvqo033" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_2.mp3" id="3_kjtea"]
+[ext_resource type="AudioStream" uid="uid://d0lxcrpd3v1g5" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_3.mp3" id="4_jk71k"]
+[ext_resource type="AudioStream" uid="uid://djxiflb85ma6n" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_4.mp3" id="5_50lmq"]
+[ext_resource type="AudioStream" uid="uid://b110heb6gl8vi" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_5.mp3" id="6_nyefa"]
+[ext_resource type="AudioStream" uid="uid://c07r68axnqhsd" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_6.mp3" id="7_j0uah"]
+[ext_resource type="AudioStream" uid="uid://cpybpxcj543iw" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_7.mp3" id="8_afi3l"]
+[ext_resource type="AudioStream" uid="uid://mgvs76w3oqel" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_8.mp3" id="9_o3vtg"]
+[ext_resource type="AudioStream" uid="uid://baf2oevwbhs5i" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_9.mp3" id="10_1xr0a"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1sea3"]
 
@@ -9,6 +18,17 @@ scale = Vector2(36.245743, 38.146515)
 texture = SubResource("PlaceholderTexture2D_1sea3")
 script = ExtResource("1_apauj")
 spawn_point_rocks = NodePath("SpawnPointRocks")
+sounds = Array[AudioStream]([ExtResource("2_wbpal"), ExtResource("3_kjtea"), ExtResource("4_jk71k"), ExtResource("5_50lmq"), ExtResource("6_nyefa"), ExtResource("7_j0uah"), ExtResource("8_afi3l"), ExtResource("9_o3vtg"), ExtResource("10_1xr0a")])
 
 [node name="SpawnPointRocks" type="Node2D" parent="." unique_id=755679834]
 position = Vector2(-1.1863463, -6.617445e-24)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1778546083]
+volume_db = 12.0
+pitch_scale = 0.97
+
+[node name="Timer" type="Timer" parent="AudioStreamPlayer2D" unique_id=1108383917]
+wait_time = 10.0
+autostart = true
+
+[connection signal="timeout" from="AudioStreamPlayer2D/Timer" to="." method="_on_timer_timeout"]

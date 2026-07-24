@@ -3,7 +3,7 @@ extends Node2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
-@onready var player: AudioStreamPlayer2D = $AudioStreamPlayer2D
+@onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
 
 @export var sounds: Array[AudioStream] = []
 
@@ -30,5 +30,5 @@ func play_random_sound():
 	if sounds.is_empty():
 		return
 
-	player.stream = sounds.pick_random()
-	player.play()
+	audio_player.stream = sounds.pick_random()
+	audio_player.play()

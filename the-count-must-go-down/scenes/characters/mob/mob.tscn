@@ -13,7 +13,7 @@ height = 27.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eil72"]
 radius = 15.0
-height = 61.0
+height = 48.00001
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qj1q0"]
 radius = 15.5
