@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://bj7t0pne36m3j"]
 
+[ext_resource type="Script" uid="uid://w4liu31y4js" path="res://scenes/test/test.gd" id="1_3n5nf"]
 [ext_resource type="Texture2D" uid="uid://i4exqckxyfv2" path="res://scenes/Assets/Hills Layer 01.png" id="1_cqhux"]
-[ext_resource type="VideoStream" uid="uid://dde8ocu2mmn6y" path="res://scenes/Assets/video/film_overlay.ogv" id="1_toxi1"]
+[ext_resource type="VideoStream" uid="uid://c158bf8shmuii" path="res://scenes/Assets/video/film_overlay_2_cropped.ogv" id="1_toxi1"]
 [ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_toxi1"]
 [ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_3n5nf"]
 [ext_resource type="Script" uid="uid://nn3iam67uwip" path="res://scenes/game_objects/timer.gd" id="4_u25qe"]
@@ -113,6 +114,7 @@ _data = {
 }
 
 [node name="TestScene" type="Node2D" unique_id=1573073600]
+script = ExtResource("1_3n5nf")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2089544661]
 environment = SubResource("Environment_y3rot")

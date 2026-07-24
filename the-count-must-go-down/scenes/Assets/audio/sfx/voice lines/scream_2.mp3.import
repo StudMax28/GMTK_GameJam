@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://den75m3404inw"
+path="res://.godot/imported/scream_2.mp3-50e0f2aeb351da5c3b63c2b7ac47e375.mp3str"
+
+[deps]
+
+source_file="res://scenes/Assets/audio/sfx/voice lines/scream_2.mp3"
+dest_files=["res://.godot/imported/scream_2.mp3-50e0f2aeb351da5c3b63c2b7ac47e375.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

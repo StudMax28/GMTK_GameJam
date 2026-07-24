@@ -69,4 +69,3 @@ func _on_hit_area_area_entered(area: Area2D) -> void:
 	
 	if members.get_child_count() == 0:
 		has_died.emit()
-		queue_free()

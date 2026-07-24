@@ -1,16 +1,8 @@
 extends Node2D
 
-# MusicManager autoload is already playing count_ragtime_loop globally.
-# Use these helpers from anywhere:
-#   MusicManager.stop()
-#   MusicManager.play()
-#   MusicManager.volume_db = -6.0
-
-
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
+	#MusicManager.volume_db = -30.0
 	pass # Replace with function body.
 
 

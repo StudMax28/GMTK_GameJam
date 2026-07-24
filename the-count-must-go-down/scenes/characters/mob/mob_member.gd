@@ -3,12 +3,17 @@ extends Node2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
+@onready var player: AudioStreamPlayer2D = $AudioStreamPlayer2D
+
+@export var sounds: Array[AudioStream] = []
+
 const LAUNCH_SPEED: float = 800.0
-const LAUNCH_DURATION: float = 1.5
-const LAUNCH_DIRECTION := Vector2(-0.3, -1.0)  # up + a bit left
+const LAUNCH_DURATION: float = 4
+const LAUNCH_DIRECTION := Vector2(-0.3, -1.0) 
 
 func launch() -> void:
 	animation_player.play("die")
+	play_random_sound()
 
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_LINEAR)
@@ -19,3 +24,11 @@ func launch() -> void:
 		LAUNCH_DURATION
 	)
 	tween.tween_callback(queue_free)
+
+
+func play_random_sound():
+	if sounds.is_empty():
+		return
+
+	player.stream = sounds.pick_random()
+	player.play()
