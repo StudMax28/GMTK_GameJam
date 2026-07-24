@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bj7t0pne36m3j"]
 
 [ext_resource type="Texture2D" uid="uid://i4exqckxyfv2" path="res://scenes/Assets/Hills Layer 01.png" id="1_cqhux"]
+[ext_resource type="VideoStream" uid="uid://dde8ocu2mmn6y" path="res://scenes/Assets/video/film_overlay.ogv" id="1_toxi1"]
 [ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_toxi1"]
 [ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_3n5nf"]
 [ext_resource type="Script" uid="uid://nn3iam67uwip" path="res://scenes/game_objects/timer.gd" id="4_u25qe"]
@@ -15,6 +16,9 @@
 background_mode = 3
 adjustment_enabled = true
 adjustment_saturation = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_toxi1"]
+blend_mode = 3
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fh32d"]
 
@@ -116,6 +120,19 @@ environment = SubResource("Environment_y3rot")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1097963055]
 position = Vector2(578, 324)
 
+[node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=482680484]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoOverlay" unique_id=1954072722]
+material = SubResource("CanvasItemMaterial_toxi1")
+offset_left = -272.3429
+offset_top = -169.0
+offset_right = 1429.3429
+offset_bottom = 824.0
+stream = ExtResource("1_toxi1")
+autoplay = true
+expand = true
+loop = true
+
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1341441647]
 scroll_scale = Vector2(0.3, 1)
 scroll_offset = Vector2(0.3, 0)
@@ -182,7 +199,7 @@ rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_fh32d")
 
 [node name="Count Bound" type="StaticBody2D" parent="World Boundaries" unique_id=749229373]
-position = Vector2(866, 0)
+position = Vector2(993, 0)
 rotation = -1.5707964
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=1438426810]
@@ -197,8 +214,14 @@ script = ExtResource("4_u25qe")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Timer" unique_id=1205035401]
 libraries/ = SubResource("AnimationLibrary_srrlh")
 
-[node name="Count" parent="." unique_id=314943667 instance=ExtResource("5_0bqn3")]
+[node name="Count" parent="." unique_id=314943667 node_paths=PackedStringArray("timer_label", "timer", "oben_texture_progress_bar", "unten_texture_progress_bar_2", "links_texture_progress_bar_3", "rechts_texture_progress_bar_4") instance=ExtResource("5_0bqn3")]
 position = Vector2(1080, 588)
+timer_label = NodePath("../CanvasLayer/MarginContainer/MarginContainer/Timer_Label")
+timer = NodePath("../Timer")
+oben_texture_progress_bar = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Oben_TextureProgressBar")
+unten_texture_progress_bar_2 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Unten_TextureProgressBar2")
+links_texture_progress_bar_3 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Links_TextureProgressBar3")
+rechts_texture_progress_bar_4 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Rechts_TextureProgressBar4")
 
 [node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("6_x1ive")]
 position = Vector2(203, 569)

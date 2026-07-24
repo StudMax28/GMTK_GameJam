@@ -71,7 +71,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_eil72"]
 resource_name = "hit"
-length = 1.5999999999999999
+length = 1.6
 step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -129,7 +129,7 @@ _data = {
 }
 
 [node name="Mob" type="CharacterBody2D" unique_id=1826549666 node_paths=PackedStringArray("movement_component", "attack_component")]
-scale = Vector2(2, 2)
+scale = Vector2(1.5, 1.5)
 script = ExtResource("1_hqmcy")
 movement_component = NodePath("Movement")
 attack_component = NodePath("Attack")

@@ -177,7 +177,7 @@ offset_top = -25.0
 offset_right = 26.0
 offset_bottom = 25.0
 pivot_offset = Vector2(27, 25)
-color = Color(0.28485027, 0.28485027, 0.28485027, 1)
+color = Color(0.1584723, 0.15847233, 0.15847224, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=1321580037]
 wait_time = 5.0
