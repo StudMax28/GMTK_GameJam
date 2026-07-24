@@ -21,6 +21,10 @@ var cooldown_attack_2 := 0.0
 var cooldown_attack_3 := 0.0
 var cooldown_attack_4 := 0.0
 
+var can_trashtalk: bool = true
+@onready var trashtalk_timer: Timer = $AudioStreamPlayer2D/TrashtalkTimer
+
+
 func _ready() -> void:
 	timer.set_wait_time(GameManager.start_time)
 	time_bar.max_value = GameManager.max_time
@@ -76,6 +80,9 @@ func _physics_process(delta: float) -> void:
 			timer.reduce_time(GameManager.Cost_A_4)
 			shoot(Vector2.LEFT,1, true)
 			cooldown_attack_4 = GameManager.CoolDown_A_4_Max
+			
+	if Input.is_action_just_pressed("count_trashtalk") && can_trashtalk:
+		trashtalk()
 
 
 func shoot(direction: Vector2, count: int, should_rotate: bool):
@@ -100,6 +107,10 @@ func play_random_sound():
 	audio_player.stream = sounds.pick_random()
 	audio_player.play()
 
+func trashtalk():
+	play_random_sound()
+	can_trashtalk = false
+	trashtalk_timer.start()
 
 func _on_timer_timeout() -> void:
-	play_random_sound()
+	can_trashtalk = true
