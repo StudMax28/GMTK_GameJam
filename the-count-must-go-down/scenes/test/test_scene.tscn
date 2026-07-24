@@ -136,9 +136,8 @@ rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_fh32d")
 
 [node name="Timer" type="Timer" parent="." unique_id=1059906075]
-wait_time = 180.0
+wait_time = 2.0
 one_shot = true
-autostart = true
 script = ExtResource("4_nr2x3")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Timer" unique_id=1205035401]
@@ -186,9 +185,9 @@ show_percentage = false
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=170844902]
 layout_mode = 2
-theme_override_constants/margin_top = 60
 
 [node name="Timer_Label" type="RichTextLabel" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=2111977773]
+visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 8

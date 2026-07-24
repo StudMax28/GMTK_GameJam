@@ -8,9 +8,6 @@ func reduce_time(seconds: float):
 		self.wait_time -= seconds
 		self.start()
 		animation_player.play("reduceTime")		
-	else:
-		self.stop()
-		emit_signal("timeout")	
 
 
 func add_time(seconds: float):

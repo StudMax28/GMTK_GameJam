@@ -29,6 +29,7 @@ func _ready() -> void:
 	timer.set_wait_time(GameManager.start_time)
 	time_bar.max_value = GameManager.max_time
 	time_bar.value = timer.time_left
+	timer.start()
 	links_texture_progress_bar_3.max_value = GameManager.CoolDown_A_1_Max
 	oben_texture_progress_bar.max_value = GameManager.CoolDown_A_2_Max
 	rechts_texture_progress_bar_4.max_value = GameManager.CoolDown_A_3_Max

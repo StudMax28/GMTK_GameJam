@@ -17,6 +17,7 @@ const start_time = 180.0
 const max_time = 300.0
 
 func count_win() -> void:
+	await get_tree().create_timer(1.5).timeout
 	get_tree().paused = true
 
 func mob_win() -> void:

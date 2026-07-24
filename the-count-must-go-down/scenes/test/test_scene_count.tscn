@@ -153,6 +153,7 @@ unten_texture_progress_bar_2 = NodePath("../CanvasLayer/MarginContainer/MarginCo
 links_texture_progress_bar_3 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Links_TextureProgressBar3")
 rechts_texture_progress_bar_4 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Rechts_TextureProgressBar4")
 time_bar = NodePath("../CanvasLayer/MarginContainer/TimeBar")
+sounds = Array[AudioStream]([])
 
 [node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("5_fh32d")]
 position = Vector2(203, 569)
