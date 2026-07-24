@@ -49,6 +49,10 @@ func _physics_process(delta: float) -> void:
 		timer.stop()
 		timer.wait_time = 300.0
 		timer.start()
+	
+	if timer.time_left <= 0.0:
+		GameManager.mob_win()
+	
 	if Input.is_action_just_pressed("Count_Attack_1"):
 		if cooldown_attack_1 <= 0.0:
 			gravity_on = false

@@ -15,3 +15,9 @@ const count_max_A_4 = 5
 
 const start_time = 180.0
 const max_time = 300.0
+
+func count_win() -> void:
+	get_tree().paused = true
+
+func mob_win() -> void:
+	get_tree().paused = true

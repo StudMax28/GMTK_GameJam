@@ -68,4 +68,4 @@ func _on_hit_area_area_entered(area: Area2D) -> void:
 		multi_collider.queue_free()
 	
 	if members.get_child_count() == 0:
-		has_died.emit()
+		GameManager.count_win()
