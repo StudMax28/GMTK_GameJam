@@ -18,6 +18,7 @@ extends CharacterBody2D
 
 signal has_died
 signal has_attacked
+signal got_hit
 
 
 
@@ -61,6 +62,7 @@ func _on_hit_area_area_entered(area: Area2D) -> void:
 			var current_member = members.get_child(0)
 			current_member.reparent(self)
 			current_member.launch()
+			got_hit.emit()
 			
 	
 	if members.get_child_count() == 1:

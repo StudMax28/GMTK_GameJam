@@ -97,6 +97,10 @@ text = "Start"
 layout_mode = 2
 text = "Controls"
 
+[node name="How to Play" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1894941964]
+layout_mode = 2
+text = "How to play"
+
 [node name="Credits" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1455999713]
 layout_mode = 2
 text = "Credits
