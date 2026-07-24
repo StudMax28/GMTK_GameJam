@@ -10,10 +10,10 @@ func reduce_time(seconds: float):
 
 func add_time(seconds: float):
 	print(time_left)
-	self.start(min(self.time_left + seconds, wait_time))
+	self.start(min(self.time_left + seconds, GameManager.max_time))
 	print(time_left)
 	animation_player.play("addTime")
 
 func _on_mob_has_attacked() -> void:
-	if self.time_left + GameManager.Cost_Pitchfolk < GameManager.max_time:
-		add_time(GameManager.Cost_Pitchfolk)
+	#if self.time_left + GameManager.Cost_Pitchfolk < GameManager.max_time:
+	add_time(GameManager.Cost_Pitchfolk)

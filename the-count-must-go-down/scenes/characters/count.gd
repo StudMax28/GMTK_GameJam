@@ -79,10 +79,10 @@ func _physics_process(delta: float) -> void:
 	
 	timer_label.text = "%d" % ceil(timer.time_left)
 	time_bar.value = timer.time_left
-	if timer.time_left > GameManager.max_time:
-		timer.stop()
-		timer.wait_time = GameManager.max_time
-		timer.start()
+	#if timer.time_left > GameManager.max_time:
+	#	timer.stop()
+	#	timer.wait_time = GameManager.max_time
+	#	timer.start()
 	
 	if timer.time_left <= 0.0:
 		GameManager.mob_win()
