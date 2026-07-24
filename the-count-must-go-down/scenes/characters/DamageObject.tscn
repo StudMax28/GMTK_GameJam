@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bt37x0j3i2ab4"]
 
 [ext_resource type="Script" uid="uid://covdlb2eveqx" path="res://scenes/characters/damage_object.gd" id="1_juyhj"]
+[ext_resource type="PackedScene" uid="uid://d4elc458fg8ia" path="res://scenes/game_objects/stone_particleeffect.tscn" id="2_ru8tf"]
+[ext_resource type="Texture2D" uid="uid://1gpsy4q1bmas" path="res://scenes/Assets/Stone.png" id="3_qcatw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13nmn"]
 size = Vector2(53, 49)
@@ -191,5 +193,12 @@ autostart = true
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2015540236]
 libraries/ = SubResource("AnimationLibrary_qcatw")
 
+[node name="CPUParticles2D" parent="." unique_id=78980542 instance=ExtResource("2_ru8tf")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1227930693]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_qcatw")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="tree_exited" from="CPUParticles2D" to="." method="_on_cpu_particles_2d_tree_exited"]

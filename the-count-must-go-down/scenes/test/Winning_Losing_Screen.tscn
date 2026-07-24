@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cs6cqx5k3tmx1"]
+
+[ext_resource type="Script" uid="uid://dw1hff1dlsxm7" path="res://scenes/test/winning_losing_screen.gd" id="1_qkr4s"]
+
+[node name="WinningLosingScreen" type="Control" unique_id=951502806]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qkr4s")
+
+[node name="Count" type="PanelContainer" parent="." unique_id=1010088939]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Count" unique_id=687172104]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.99176615, 0.75031793, 0.7669991, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Count" unique_id=1352210472]
+custom_minimum_size = Vector2(300, 150)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 43
+text = "Count slayed all the peasants"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Mob" type="PanelContainer" parent="." unique_id=2080107371]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Mob" unique_id=1262146927]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.73372316, 0.83424014, 0.94169754, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Mob" unique_id=1376369206]
+custom_minimum_size = Vector2(300, 150)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 43
+text = "Mob burnt the Count"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1

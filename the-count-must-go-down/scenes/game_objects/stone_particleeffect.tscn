@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d4elc458fg8ia"]
+
+[ext_resource type="Texture2D" uid="uid://b1gkp7rud8cv2" path="res://scenes/Assets/Stone_sfx.png" id="1_imoga"]
+
+[node name="CPUParticles2D" type="CPUParticles2D" unique_id=78980542]
+scale = Vector2(0.1, 0.1)
+emitting = false
+amount = 5
+texture = ExtResource("1_imoga")
+lifetime = 4.6899999999999995
+one_shot = true
+speed_scale = 11.47
+explosiveness = 0.84
+randomness = 0.18
+lifetime_randomness = 0.76
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 11.96
+direction = Vector2(1, 1)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 126.72
+initial_velocity_max = 340.28
+angular_velocity_min = 73.97
+angular_velocity_max = 162.74

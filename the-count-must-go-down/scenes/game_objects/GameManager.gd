@@ -1,6 +1,6 @@
 extends Node
 
-const CoolDown_A_1_Max = 1.0
+const CoolDown_A_1_Max = 2.0
 const CoolDown_A_2_Max = 2.0
 const CoolDown_A_3_Max = 3.0
 const CoolDown_A_4_Max = 4.0
@@ -15,10 +15,16 @@ const count_max_A_4 = 5
 
 const start_time = 180.0
 const max_time = 300.0
+var count_won = false
 
 func count_win() -> void:
 	await get_tree().create_timer(1.5).timeout
-	get_tree().paused = true
-
+	#get_tree().paused = true
+	count_won = true
+	await get_tree().change_scene_to_file("res://scenes/test/Winning_Losing_Screen.tscn")
+	
 func mob_win() -> void:
-	get_tree().paused = true
+	#get_tree().paused = true
+	count_won = false
+	await get_tree().change_scene_to_file("res://scenes/test/Winning_Losing_Screen.tscn")
+	

@@ -96,6 +96,8 @@ func shoot(direction: Vector2, count: int, should_rotate: bool):
 		stone.global_position = spawn_point_rocks.global_position		
 		stone.set_direction(direction, gravity_on)
 		get_parent().add_child(stone)
+		stone.sprites()
+		
 		if should_rotate == true:
 			stone.play_bounce()
 	elif count == GameManager.count_max_A_4:
@@ -105,6 +107,7 @@ func shoot(direction: Vector2, count: int, should_rotate: bool):
 			stone1.global_position = spawn_point_rocks.global_position
 			stone1.set_direction(Vector2(-randf_range(0.5, 1.0),-randf_range(0.5, 1.0)), gravity_on)		
 			get_parent().add_child(stone1)
+			stone1.sprites()
 
 func play_random_sound():
 	if sounds.is_empty():

@@ -7,6 +7,9 @@ extends Area2D
 @export var gravity_max = 200.0
 var velocity := Vector2.ZERO
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var cpu_particles_2d: CPUParticles2D = $CPUParticles2D
+@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var color_rect: ColorRect = $ColorRect
 
 var apply_gravity = false
 
@@ -18,18 +21,29 @@ func set_direction(dir: Vector2, use_gravity: bool) -> void:
 		velocity = dir * speed_flying
 	else:
 		velocity = dir * speed_normal
+		
 	
 func _physics_process(delta: float) -> void:
 	if apply_gravity:		
 		velocity.y += gravity * delta
+		
 	
 	# Bewegt den Stein absolut zuverlässig jeden Frame
 	global_position += velocity * delta
-
+func sprites() -> void:
+	if apply_gravity == true:
+		sprite_2d.show()
+		color_rect.hide()
+	else:
+		sprite_2d.hide()
+		color_rect.show()
 func play_bounce() -> void:
 	animation_player.play("bounce_stone")
 	
 func destroy() -> void:
+	cpu_particles_2d.reparent(get_parent())
+	cpu_particles_2d.emitting = true
+	cpu_particles_2d.finished.connect(cpu_particles_2d.queue_free)
 	queue_free()
 
 
