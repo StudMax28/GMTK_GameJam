@@ -200,7 +200,5 @@ libraries/ = SubResource("AnimationLibrary_4hvfh")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2087570480]
 stream = ExtResource("6_eil72")
-volume_db = -7.075
-autoplay = true
 
 [connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]

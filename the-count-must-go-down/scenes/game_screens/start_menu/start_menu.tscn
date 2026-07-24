@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cvd4dhcwki3q4"]
+
+[ext_resource type="Texture2D" uid="uid://i4exqckxyfv2" path="res://scenes/Assets/Hills Layer 01.png" id="1_5te0a"]
+[ext_resource type="Script" uid="uid://cw7w0de5r550g" path="res://scenes/game_screens/start_menu/start_menu.gd" id="1_fsral"]
+[ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_2ve8d"]
+[ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_fsral"]
+[ext_resource type="VideoStream" uid="uid://c158bf8shmuii" path="res://scenes/Assets/video/film_overlay_2_cropped.ogv" id="4_2ve8d"]
+
+[sub_resource type="Environment" id="Environment_f6l6y"]
+background_mode = 3
+adjustment_enabled = true
+adjustment_contrast = 1.25
+adjustment_saturation = 0.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_fsral"]
+blend_mode = 3
+
+[node name="StartMenu" type="Node2D" unique_id=1536892463]
+script = ExtResource("1_fsral")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1270501210]
+environment = SubResource("Environment_f6l6y")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1404782271]
+position = Vector2(578, 324)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2096397711]
+scroll_scale = Vector2(0.3, 1)
+scroll_offset = Vector2(0.3, 0)
+repeat_size = Vector2(470, 0)
+autoscroll = Vector2(-10, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=334063909]
+position = Vector2(577, 329.00003)
+scale = Vector2(2.2539065, 2.5703127)
+texture = ExtResource("1_5te0a")
+region_rect = Rect2(416, 200, 0, 0)
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=108896405]
+scroll_scale = Vector2(0.5, 1)
+scroll_offset = Vector2(0.5, 0)
+repeat_size = Vector2(500, 0)
+autoscroll = Vector2(-20, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=342290647]
+position = Vector2(577, 329.00003)
+scale = Vector2(2.2539065, 2.5703127)
+texture = ExtResource("2_2ve8d")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=548689970]
+scroll_offset = Vector2(1, 0)
+repeat_size = Vector2(500, 0)
+autoscroll = Vector2(-200, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1954240817]
+position = Vector2(577, 329.00003)
+scale = Vector2(2.2539065, 2.5703127)
+texture = ExtResource("3_fsral")
+
+[node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=624163083]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoOverlay" unique_id=923670739]
+material = SubResource("CanvasItemMaterial_fsral")
+offset_left = -272.3429
+offset_top = -169.0
+offset_right = 1429.3429
+offset_bottom = 824.0
+stream = ExtResource("4_2ve8d")
+autoplay = true
+expand = true
+loop = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=190291072]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1683946345]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -50.5
+offset_right = 37.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="Start" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=349983133]
+layout_mode = 2
+text = "Start"
+
+[node name="Controls" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=947405867]
+layout_mode = 2
+text = "Controls"
+
+[node name="Credits" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1455999713]
+layout_mode = 2
+text = "Credits
+"
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]

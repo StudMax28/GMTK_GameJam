@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dhffa6p4hbsox"]
+
+[ext_resource type="Script" uid="uid://c7lq0qgrnubap" path="res://scenes/game_screens/intro_reel/intro_reel_scene.gd" id="1_40kpf"]
+[ext_resource type="Shader" uid="uid://bp80mg75mnfgx" path="res://shader/bw_shader.gdshader" id="2_nmb5c"]
+[ext_resource type="VideoStream" uid="uid://cg1q5oxd3e5p4" path="res://scenes/Assets/video/film_reel_intro.ogv" id="3_snbb2"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j66qf"]
+shader = ExtResource("2_nmb5c")
+
+[node name="IntroReelScene" type="Node2D" unique_id=1706774591]
+script = ExtResource("1_40kpf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=760216054]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="CanvasLayer" unique_id=937564197]
+material = SubResource("ShaderMaterial_j66qf")
+offset_left = -216.51245
+offset_top = -122.0
+offset_right = 1366.5125
+offset_bottom = 770.0
+stream = ExtResource("3_snbb2")
+autoplay = true
+expand = true
+
+[connection signal="finished" from="CanvasLayer/VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
