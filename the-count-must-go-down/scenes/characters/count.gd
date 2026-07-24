@@ -48,15 +48,6 @@ func _physics_process(delta: float) -> void:
 		cooldown_attack_4 -= delta
 	unten_texture_progress_bar_2.value = GameManager.CoolDown_A_4_Max - cooldown_attack_4
 	
-	timer_label.text = "%d" % ceil(timer.time_left)
-	time_bar.value = timer.time_left
-	if timer.time_left > GameManager.max_time:
-		timer.stop()
-		timer.wait_time = 300.0
-		timer.start()
-	
-	if timer.time_left <= 0.0:
-		GameManager.mob_win()
 	
 	if Input.is_action_just_pressed("Count_Attack_1"):
 		if cooldown_attack_1 <= 0.0:
@@ -64,7 +55,6 @@ func _physics_process(delta: float) -> void:
 			shoot(Vector2.LEFT,1, false)
 			cooldown_attack_1 = GameManager.CoolDown_A_1_Max
 			timer.reduce_time(GameManager.Cost_A_1)
-		#timer.start(timer.time_left - 1.0)
 	elif Input.is_action_just_pressed("Count_Attack_2"):
 		if cooldown_attack_2 <= 0.0:
 			var richtung_links_oben = Vector2(-1, -1).normalized()
@@ -86,6 +76,16 @@ func _physics_process(delta: float) -> void:
 			shoot(Vector2.LEFT,1, true)
 			cooldown_attack_4 = GameManager.CoolDown_A_4_Max
 			
+	
+	timer_label.text = "%d" % ceil(timer.time_left)
+	time_bar.value = timer.time_left
+	if timer.time_left > GameManager.max_time:
+		timer.stop()
+		timer.wait_time = GameManager.max_time
+		timer.start()
+	
+	if timer.time_left <= 0.0:
+		GameManager.mob_win()
 	if Input.is_action_just_pressed("count_trashtalk") && can_trashtalk:
 		trashtalk()
 

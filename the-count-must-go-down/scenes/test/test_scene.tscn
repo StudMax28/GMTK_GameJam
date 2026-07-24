@@ -180,10 +180,7 @@ custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_nr2x3")
 theme_override_styles/fill = SubResource("StyleBoxFlat_7xtry")
-step = 1.0
 value = 50.0
-rounded = true
-show_percentage = false
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=170844902]
 layout_mode = 2

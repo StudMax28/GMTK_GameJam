@@ -5,7 +5,7 @@ const CoolDown_A_2_Max = 2.0
 const CoolDown_A_3_Max = 3.0
 const CoolDown_A_4_Max = 4.0
 
-const Cost_A_1 = 1.0
+const Cost_A_1 = 1.1
 const Cost_A_2 = 3.0
 const Cost_A_3 = 7.0
 const Cost_A_4 = 5.0
@@ -14,7 +14,7 @@ const Cost_Pitchfolk = 7.0
 const count_max_A_4 = 5
 
 const start_time = 180.0
-const max_time = 300.0
+const max_time = 180.0
 var count_won = false
 
 func count_win() -> void:

@@ -3,18 +3,17 @@ extends Timer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @export var time_bar : ProgressBar
 func reduce_time(seconds: float):
-	if wait_time > seconds and !self.is_stopped():
-		self.stop()
-		self.wait_time -= seconds
-		self.start()
+	if time_left > seconds and !self.is_stopped():
+		self.start(self.time_left - seconds)
 		animation_player.play("reduceTime")		
 
 
 func add_time(seconds: float):
-	self.stop()
-	self.wait_time += seconds
-	self.start()
+	print(time_left)
+	self.start(min(self.time_left + seconds, wait_time))
+	print(time_left)
 	animation_player.play("addTime")
 
 func _on_mob_has_attacked() -> void:
-	add_time(GameManager.Cost_Pitchfolk)
+	if self.time_left + GameManager.Cost_Pitchfolk < GameManager.max_time:
+		add_time(GameManager.Cost_Pitchfolk)

@@ -35,7 +35,7 @@ func _physics_process(delta: float) -> void:
 		)
 
 		
-	if attack_component != null and attack_pressed and timer.time_left + GameManager.Cost_Pitchfolk < GameManager.max_time:
+	if attack_component != null and attack_pressed:
 		if attack_component.attack():
 			has_attacked.emit()
 
