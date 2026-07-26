@@ -28,7 +28,6 @@ position = Vector2(-4.0000005, 369.00003)
 scale = Vector2(0.14370885, 0.14370885)
 
 [node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=624163083]
-visible = false
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoOverlay" unique_id=923670739]
 material = SubResource("CanvasItemMaterial_fsral")

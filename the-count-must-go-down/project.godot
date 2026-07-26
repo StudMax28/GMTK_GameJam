@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="The Count must go Down"
-run/main_scene="uid://crsftu81e5k45"
+config/version="1.0"
+run/main_scene="uid://cvd4dhcwki3q4"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+boot_splash/bg_color=Color(0.23273647, 0.22750866, 0.23534876, 1)
+boot_splash/image="uid://gvycec8y7ho"
+config/icon="uid://b6esv3to08vra"
+boot_splash/minimum_display_time=2000
 
 [audio]
 
