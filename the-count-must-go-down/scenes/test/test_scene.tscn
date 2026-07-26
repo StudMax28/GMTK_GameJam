@@ -211,7 +211,7 @@ script = ExtResource("4_nr2x3")
 libraries/ = SubResource("AnimationLibrary_srrlh")
 
 [node name="Count" parent="." unique_id=314943667 node_paths=PackedStringArray("timer_label", "timer", "oben_texture_progress_bar", "unten_texture_progress_bar_2", "links_texture_progress_bar_3", "rechts_texture_progress_bar_4", "time_bar") instance=ExtResource("4_omf4g")]
-position = Vector2(1080, 588)
+position = Vector2(1020, 555)
 timer_label = NodePath("../CanvasLayer/MarginContainer/MarginContainer/Timer_Label")
 timer = NodePath("../Timer")
 oben_texture_progress_bar = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Oben_TextureProgressBar")
@@ -221,7 +221,8 @@ rechts_texture_progress_bar_4 = NodePath("../CanvasLayer/MarginContainer/MarginC
 time_bar = NodePath("../CanvasLayer/MarginContainer/TimeBar")
 
 [node name="Mob" parent="." unique_id=1826549666 node_paths=PackedStringArray("timer") instance=ExtResource("1_wvq6k")]
-position = Vector2(175.00002, 591)
+position = Vector2(178, 576)
+scale = Vector2(1.9799975, 1.9799975)
 timer = NodePath("../Timer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2052835350]
@@ -325,6 +326,7 @@ libraries/ = SubResource("AnimationLibrary_eo0ll")
 [node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=1564478065]
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoOverlay" unique_id=758559308]
+visible = false
 material = SubResource("CanvasItemMaterial_f5gst")
 offset_left = -272.3429
 offset_top = -169.0

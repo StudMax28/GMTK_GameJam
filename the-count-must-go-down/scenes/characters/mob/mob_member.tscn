@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://dgr5amgew248i"]
 
-[ext_resource type="Texture2D" uid="uid://bsbg6e0cknjty" path="res://icon.svg" id="1_1pvc5"]
 [ext_resource type="Script" uid="uid://baxn1p3gkr8qp" path="res://scenes/characters/mob/mob_member.gd" id="1_exgos"]
 [ext_resource type="AudioStream" uid="uid://ciay8jbrs2s7o" path="res://scenes/Assets/audio/sfx/voices/scream_1.mp3" id="2_jnnis"]
 [ext_resource type="AudioStream" uid="uid://den75m3404inw" path="res://scenes/Assets/audio/sfx/voices/scream_2.mp3" id="3_68d5k"]
 [ext_resource type="AudioStream" uid="uid://h7t37imdd8h2" path="res://scenes/Assets/audio/sfx/voices/scream_3.mp3" id="4_uenlt"]
+[ext_resource type="Texture2D" uid="uid://04lhipy74qpy" path="res://scenes/Assets/graphics/peasant1/peasant1-2.png" id="5_dg7gq"]
+[ext_resource type="Texture2D" uid="uid://usegx4b5vy2" path="res://scenes/Assets/graphics/peasant2/peasant2-1.png" id="5_jnnis"]
+[ext_resource type="Texture2D" uid="uid://bii7vyjqm4w85" path="res://scenes/Assets/graphics/peasant2/peasant2-2.png" id="6_2wcgl"]
+[ext_resource type="Texture2D" uid="uid://bvepnqwtma484" path="res://scenes/Assets/graphics/peasant3/peasant3-3.png" id="7_31uko"]
 
 [sub_resource type="Animation" id="Animation_exgos"]
 length = 0.001
@@ -89,9 +92,11 @@ _data = {
 [node name="MobMember" type="Node2D" unique_id=1208650912]
 script = ExtResource("1_exgos")
 sounds = Array[AudioStream]([ExtResource("2_jnnis"), ExtResource("3_68d5k"), ExtResource("4_uenlt")])
+appearance = Array[Texture2D]([ExtResource("5_dg7gq"), ExtResource("6_2wcgl"), ExtResource("7_31uko")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1256158563]
-texture = ExtResource("1_1pvc5")
+scale = Vector2(0.110351555, 0.1098265)
+texture = ExtResource("5_jnnis")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=190107715]
 libraries/ = SubResource("AnimationLibrary_exgos")

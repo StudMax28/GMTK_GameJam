@@ -7,9 +7,14 @@ extends Node2D
 
 @export var sounds: Array[AudioStream] = []
 
+@export var appearance: Array[Texture2D] = []
+
 const LAUNCH_SPEED: float = 800.0
 const LAUNCH_DURATION: float = 4
 const LAUNCH_DIRECTION := Vector2(-0.3, -1.0) 
+
+func _ready() -> void:
+	assign_appearance()
 
 func launch() -> void:
 	animation_player.play("die")
@@ -25,6 +30,8 @@ func launch() -> void:
 	)
 	tween.tween_callback(queue_free)
 
+func assign_appearance():
+	self.sprite_2d.texture = appearance.pick_random()
 
 func play_random_sound():
 	if sounds.is_empty():
