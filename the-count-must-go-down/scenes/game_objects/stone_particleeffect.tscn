@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d4elc458fg8ia"]
 
-[ext_resource type="Texture2D" uid="uid://b1gkp7rud8cv2" path="res://scenes/Assets/Stone_sfx.png" id="1_imoga"]
+[ext_resource type="Texture2D" uid="uid://brupwg05jop0v" path="res://scenes/Assets/graphics/objects/stone_03.png" id="1_imoga"]
 
 [node name="CPUParticles2D" type="CPUParticles2D" unique_id=78980542]
 scale = Vector2(0.1, 0.1)

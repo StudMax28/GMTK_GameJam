@@ -1,23 +1,23 @@
 [gd_scene format=3 uid="uid://fbodn7wsyu27"]
 
 [ext_resource type="PackedScene" uid="uid://c735kus687su7" path="res://scenes/characters/count.tscn" id="1_7y6o0"]
-[ext_resource type="Texture2D" uid="uid://i4exqckxyfv2" path="res://scenes/Assets/Hills Layer 01.png" id="1_fh32d"]
-[ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_yb8db"]
-[ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_lsjn3"]
+[ext_resource type="PackedScene" uid="uid://bnfxax65g1qsy" path="res://scenes/test/parallax_background.tscn" id="1_srrlh"]
 [ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob/mob.tscn" id="5_fh32d"]
 [ext_resource type="Script" uid="uid://nn3iam67uwip" path="res://scenes/game_objects/timer.gd" id="5_srrlh"]
 [ext_resource type="Texture2D" uid="uid://mv32l62k5up1" path="res://scenes/Assets/Pfeil-Oben.png" id="6_6a4ci"]
 [ext_resource type="Texture2D" uid="uid://byxi3u1c22okc" path="res://scenes/Assets/Pfeil-Unten.png" id="7_6a4ci"]
 [ext_resource type="Texture2D" uid="uid://vy2ej34vaia5" path="res://scenes/Assets/Pfeil-Links.png" id="8_srrlh"]
 [ext_resource type="Texture2D" uid="uid://dxna254nlkths" path="res://scenes/Assets/Pfeil-Rechts.png" id="9_ammj5"]
+[ext_resource type="AudioStream" uid="uid://cdw6pd4wagxjs" path="res://scenes/Assets/audio/sfx/film reel/film_reel_loop.mp3" id="10_ammj5"]
 [ext_resource type="VideoStream" uid="uid://c158bf8shmuii" path="res://scenes/Assets/video/film_overlay_2_cropped.ogv" id="11_ammj5"]
 
-[sub_resource type="Environment" id="Environment_ammj5"]
+[sub_resource type="Environment" id="Environment_avhcf"]
 background_mode = 3
 adjustment_enabled = true
+adjustment_contrast = 1.25
 adjustment_saturation = 0.0
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_avhcf"]
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dt6eo"]
 
 [sub_resource type="Animation" id="Animation_upmo2"]
 length = 0.001
@@ -30,14 +30,14 @@ step = 0.1
 resource_name = "reduceTime"
 step = 0.1
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_dt6eo"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fj0x3"]
 _data = {
 &"RESET": SubResource("Animation_upmo2"),
 &"addTime": SubResource("Animation_elqhd"),
 &"reduceTime": SubResource("Animation_l87c0")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fj0x3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bnqnv"]
 bg_color = Color(0.8666667, 0.88235295, 0.88235295, 0.6)
 border_width_left = 5
 border_width_top = 5
@@ -49,103 +49,135 @@ expand_margin_top = 5.0
 expand_margin_right = 5.0
 expand_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bnqnv"]
-bg_color = Color(0.33333334, 0.34509805, 0.36078432, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ypjx2"]
+bg_color = Color(0.53781784, 0.013071229, 0.06171017, 1)
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ypjx2"]
+[sub_resource type="Animation" id="Animation_f5gst"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Oben_TextureProgressBar:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Links_TextureProgressBar3:material:shader_parameter/progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ktudl"]
+resource_name = "swipe"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Oben_TextureProgressBar:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.10000001639132]
+}
+
+[sub_resource type="Animation" id="Animation_eo0ll"]
+resource_name = "swipe_links"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Links_TextureProgressBar3:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.10000002384186]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g8pnr"]
+_data = {
+&"RESET": SubResource("Animation_f5gst"),
+&"swipe": SubResource("Animation_ktudl"),
+&"swipe_links": SubResource("Animation_eo0ll")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gxm5x"]
 blend_mode = 3
 
 [node name="TestSceneCount" type="Node2D" unique_id=1573073600]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2115680639]
-environment = SubResource("Environment_ammj5")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=577630922]
+environment = SubResource("Environment_avhcf")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1817494725]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1437194018]
 position = Vector2(578, 324)
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2088427982]
-scroll_scale = Vector2(0.3, 1)
-scroll_offset = Vector2(0.3, 0)
-repeat_size = Vector2(470, 0)
-autoscroll = Vector2(-10, 0)
-repeat_times = 3
+[node name="ParallaxBackground" parent="." unique_id=899901992 instance=ExtResource("1_srrlh")]
+position = Vector2(-4.0000005, 369.00003)
+scale = Vector2(0.14370885, 0.14370885)
 
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1333913800]
-position = Vector2(577, 329.00003)
-scale = Vector2(2.2539065, 2.5703127)
-texture = ExtResource("1_fh32d")
-region_rect = Rect2(416, 200, 0, 0)
+[node name="World Boundaries" type="Node" parent="." unique_id=1418964638]
 
-[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1595935757]
-scroll_scale = Vector2(0.5, 1)
-scroll_offset = Vector2(0.5, 0)
-repeat_size = Vector2(500, 0)
-autoscroll = Vector2(-20, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=656967890]
-position = Vector2(577, 329.00003)
-scale = Vector2(2.2539065, 2.5703127)
-texture = ExtResource("2_yb8db")
-
-[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1637378765]
-scroll_offset = Vector2(1, 0)
-repeat_size = Vector2(500, 0)
-autoscroll = Vector2(-200, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1728011645]
-position = Vector2(577, 329.00003)
-scale = Vector2(2.2539065, 2.5703127)
-texture = ExtResource("3_lsjn3")
-
-[node name="World Boundaries" type="Node" parent="." unique_id=880084037]
-
-[node name="Lower Bound" type="StaticBody2D" parent="World Boundaries" unique_id=69231992]
+[node name="Lower Bound" type="StaticBody2D" parent="World Boundaries" unique_id=479746470]
 position = Vector2(0, 616)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Lower Bound" unique_id=218732127]
-shape = SubResource("WorldBoundaryShape2D_avhcf")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Lower Bound" unique_id=313792114]
+shape = SubResource("WorldBoundaryShape2D_dt6eo")
 
-[node name="Left Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1256787873]
+[node name="Left Bound" type="StaticBody2D" parent="World Boundaries" unique_id=342756093]
 position = Vector2(0, 644)
 rotation = 1.5707964
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Left Bound" unique_id=755047944]
-shape = SubResource("WorldBoundaryShape2D_avhcf")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Left Bound" unique_id=141725569]
+shape = SubResource("WorldBoundaryShape2D_dt6eo")
 
-[node name="Upper Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1829866860]
+[node name="Upper Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1638078358]
 position = Vector2(1155, 0)
 rotation = 3.1415925
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Upper Bound" unique_id=226199017]
-shape = SubResource("WorldBoundaryShape2D_avhcf")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Upper Bound" unique_id=2074061641]
+shape = SubResource("WorldBoundaryShape2D_dt6eo")
 
-[node name="Right Bound" type="StaticBody2D" parent="World Boundaries" unique_id=985455412]
+[node name="Right Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1638765066]
 position = Vector2(1155, 0)
 rotation = -1.5707964
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Right Bound" unique_id=861287453]
-shape = SubResource("WorldBoundaryShape2D_avhcf")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Right Bound" unique_id=906627497]
+shape = SubResource("WorldBoundaryShape2D_dt6eo")
 
-[node name="Count Bound" type="StaticBody2D" parent="World Boundaries" unique_id=2056789831]
-position = Vector2(866, 0)
+[node name="Count Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1715387454]
+position = Vector2(974, 0)
 rotation = -1.5707964
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=375006007]
-shape = SubResource("WorldBoundaryShape2D_avhcf")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=1918764735]
+shape = SubResource("WorldBoundaryShape2D_dt6eo")
 
-[node name="Timer" type="Timer" parent="." unique_id=2027170579]
-wait_time = 180.0
+[node name="Timer" type="Timer" parent="." unique_id=744849063]
+wait_time = 2.0
 one_shot = true
-autostart = true
 script = ExtResource("5_srrlh")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Timer" unique_id=1727709966]
-libraries/ = SubResource("AnimationLibrary_dt6eo")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Timer" unique_id=215836115]
+libraries/ = SubResource("AnimationLibrary_fj0x3")
 
 [node name="Count" parent="." unique_id=314943667 node_paths=PackedStringArray("timer_label", "timer", "oben_texture_progress_bar", "unten_texture_progress_bar_2", "links_texture_progress_bar_3", "rechts_texture_progress_bar_4", "time_bar") instance=ExtResource("1_7y6o0")]
-position = Vector2(1080, 588)
+position = Vector2(1020, 555)
 timer_label = NodePath("../CanvasLayer/MarginContainer/MarginContainer/Timer_Label")
 timer = NodePath("../Timer")
 oben_texture_progress_bar = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Oben_TextureProgressBar")
@@ -153,14 +185,14 @@ unten_texture_progress_bar_2 = NodePath("../CanvasLayer/MarginContainer/MarginCo
 links_texture_progress_bar_3 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Links_TextureProgressBar3")
 rechts_texture_progress_bar_4 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Rechts_TextureProgressBar4")
 time_bar = NodePath("../CanvasLayer/MarginContainer/TimeBar")
-sounds = Array[AudioStream]([])
 
 [node name="Mob" parent="." unique_id=1826549666 instance=ExtResource("5_fh32d")]
-position = Vector2(203, 569)
+position = Vector2(178, 576)
+scale = Vector2(1.9799975, 1.9799975)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=354211111]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1818293445]
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1253866491]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=169645066]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -173,22 +205,20 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 0
 
-[node name="TimeBar" type="ProgressBar" parent="CanvasLayer/MarginContainer" unique_id=1451612831]
-custom_minimum_size = Vector2(0, 50)
+[node name="TimeBar" type="ProgressBar" parent="CanvasLayer/MarginContainer" unique_id=415742162]
+custom_minimum_size = Vector2(0, 30)
 custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_fj0x3")
-theme_override_styles/fill = SubResource("StyleBoxFlat_bnqnv")
-step = 1.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bnqnv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ypjx2")
 value = 50.0
-rounded = true
 show_percentage = false
 
-[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=1868233211]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=1801279378]
 layout_mode = 2
-theme_override_constants/margin_top = 60
 
-[node name="Timer_Label" type="RichTextLabel" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=1073311387]
+[node name="Timer_Label" type="RichTextLabel" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=1904669597]
+visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -199,12 +229,12 @@ text = "03:00"
 fit_content = true
 scroll_active = false
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=959120349]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=1067874842]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 
-[node name="Oben_TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1557204579]
+[node name="Oben_TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=922513722]
 custom_minimum_size = Vector2(70, 70)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -215,9 +245,9 @@ texture_under = ExtResource("6_6a4ci")
 texture_progress = ExtResource("6_6a4ci")
 tint_under = Color(1, 1, 1, 0.5372549)
 tint_over = Color(1, 1, 1, 0.26666668)
-tint_progress = Color(0.33310115, 0.34558588, 0.36128575, 1)
+tint_progress = Color(0.5372549, 0.011764706, 0.0627451, 1)
 
-[node name="Unten_TextureProgressBar2" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1682613355]
+[node name="Unten_TextureProgressBar2" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1195855327]
 custom_minimum_size = Vector2(70, 70)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -228,9 +258,9 @@ texture_under = ExtResource("7_6a4ci")
 texture_progress = ExtResource("7_6a4ci")
 tint_under = Color(1, 1, 1, 0.5372549)
 tint_over = Color(1, 1, 1, 0.26666668)
-tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+tint_progress = Color(0.5372549, 0.011764706, 0.0627451, 1)
 
-[node name="Links_TextureProgressBar3" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=278513539]
+[node name="Links_TextureProgressBar3" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=13892979]
 custom_minimum_size = Vector2(70, 70)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -241,9 +271,9 @@ texture_under = ExtResource("8_srrlh")
 texture_progress = ExtResource("8_srrlh")
 tint_under = Color(1, 1, 1, 0.5372549)
 tint_over = Color(1, 1, 1, 0.26666668)
-tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+tint_progress = Color(0.5372549, 0.011764706, 0.0627451, 1)
 
-[node name="Rechts_TextureProgressBar4" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=342645782]
+[node name="Rechts_TextureProgressBar4" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1319505302]
 custom_minimum_size = Vector2(70, 70)
 custom_maximum_size = Vector2(70, 70)
 layout_mode = 2
@@ -254,12 +284,16 @@ texture_under = ExtResource("9_ammj5")
 texture_progress = ExtResource("9_ammj5")
 tint_under = Color(1, 1, 1, 0.5372549)
 tint_over = Color(1, 1, 1, 0.26666668)
-tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+tint_progress = Color(0.5372549, 0.011764706, 0.0627451, 1)
 
-[node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=1423927972]
+[node name="SwipePlayer" type="AnimationPlayer" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1153993161]
+libraries/ = SubResource("AnimationLibrary_g8pnr")
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoOverlay" unique_id=888297850]
-material = SubResource("CanvasItemMaterial_ypjx2")
+[node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=2127909842]
+visible = false
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoOverlay" unique_id=1049035133]
+material = SubResource("CanvasItemMaterial_gxm5x")
 offset_left = -272.3429
 offset_top = -169.0
 offset_right = 1429.3429
@@ -268,5 +302,11 @@ stream = ExtResource("11_ammj5")
 autoplay = true
 expand = true
 loop = true
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=187711492]
+stream = ExtResource("10_ammj5")
+volume_db = 4.0
+autoplay = true
 
 [connection signal="has_attacked" from="Mob" to="Timer" method="_on_mob_has_attacked"]

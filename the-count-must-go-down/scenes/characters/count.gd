@@ -57,28 +57,28 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Count_Attack_1"):
 		if cooldown_attack_1 <= 0.0:
 			gravity_on = false
-			shoot(Vector2.LEFT,1, false)
+			shoot(Vector2.LEFT,1, false, 1)
 			cooldown_attack_1 = GameManager.CoolDown_A_1_Max
 			timer.reduce_time(GameManager.Cost_A_1)
 	elif Input.is_action_just_pressed("Count_Attack_2"):
 		if cooldown_attack_2 <= 0.0:
 			var richtung_links_oben = Vector2(-1, -1).normalized()
 			gravity_on = true
-			shoot(richtung_links_oben,1, false)
+			shoot(richtung_links_oben,1, false, 2)
 			timer.reduce_time(GameManager.Cost_A_2)
 			cooldown_attack_2 = GameManager.CoolDown_A_2_Max
 	elif Input.is_action_just_pressed("Count_Attack_3"):
 		if cooldown_attack_3 <= 0.0:
 			var richtung_links_oben = Vector2(-1, -1).normalized()
 			gravity_on = true
-			shoot(richtung_links_oben,GameManager.count_max_A_4, false)
+			shoot(richtung_links_oben,GameManager.count_max_A_4, false, 3)
 			timer.reduce_time(GameManager.Cost_A_3)
 			cooldown_attack_3 = GameManager.CoolDown_A_3_Max
 	elif Input.is_action_just_pressed("Count_Attack_4"):
 		if cooldown_attack_4 <= 0.0:
 			gravity_on = false
 			timer.reduce_time(GameManager.Cost_A_4)
-			shoot(Vector2.LEFT,1, true)
+			shoot(Vector2.LEFT,1, true, 4)
 			cooldown_attack_4 = GameManager.CoolDown_A_4_Max
 			
 	
@@ -97,14 +97,16 @@ func _physics_process(delta: float) -> void:
 			timer.add_time(10.0)
 
 
-func shoot(direction: Vector2, count: int, should_rotate: bool):
+func shoot(direction: Vector2, count: int, should_rotate: bool, attack_id: int):
 	if count == 1:
 		var stone = DAMAGE_OBJECT.instantiate()
 		stone.global_position = spawn_point_rocks.global_position		
 		stone.set_direction(direction, gravity_on)
 		get_parent().add_child(stone)
-		stone.sprites()
-		
+		if attack_id == 1:
+			stone.sprites(attack_id)
+		elif attack_id == 2:
+			stone.sprites(attack_id)
 		if should_rotate == true:
 			stone.play_bounce()
 	elif count == GameManager.count_max_A_4:
@@ -114,7 +116,8 @@ func shoot(direction: Vector2, count: int, should_rotate: bool):
 			stone1.global_position = spawn_point_rocks.global_position
 			stone1.set_direction(Vector2(-randf_range(0.5, 1.0),-randf_range(0.5, 1.0)), gravity_on)		
 			get_parent().add_child(stone1)
-			stone1.sprites()
+			stone1.sprites(attack_id)
+			stone1.sprite_2d.texture = stone1.stones.pick_random()
 
 func play_random_sound():
 	if sounds.is_empty():

@@ -1,18 +1,31 @@
 [gd_scene format=3 uid="uid://bt37x0j3i2ab4"]
 
 [ext_resource type="Script" uid="uid://covdlb2eveqx" path="res://scenes/characters/damage_object.gd" id="1_juyhj"]
+[ext_resource type="Texture2D" uid="uid://24p56rj2vx0i" path="res://scenes/Assets/graphics/objects/barrel.png" id="2_3dmjm"]
 [ext_resource type="PackedScene" uid="uid://d4elc458fg8ia" path="res://scenes/game_objects/stone_particleeffect.tscn" id="2_ru8tf"]
-[ext_resource type="Texture2D" uid="uid://1gpsy4q1bmas" path="res://scenes/Assets/Stone.png" id="3_qcatw"]
+[ext_resource type="Texture2D" uid="uid://cr6xayce2rxb4" path="res://scenes/Assets/graphics/objects/box.png" id="3_rws61"]
+[ext_resource type="Texture2D" uid="uid://dwdd8x1suwofx" path="res://scenes/Assets/graphics/objects/tree.png" id="4_m2hsh"]
+[ext_resource type="Texture2D" uid="uid://dh1u5mjf0bd53" path="res://scenes/Assets/graphics/objects/stone_01.png" id="5_aho7y"]
+[ext_resource type="Texture2D" uid="uid://cwpkn4np2y3mq" path="res://scenes/Assets/graphics/objects/stone_02.png" id="6_bx0b0"]
+[ext_resource type="Texture2D" uid="uid://brupwg05jop0v" path="res://scenes/Assets/graphics/objects/stone_03.png" id="7_sdm5m"]
+[ext_resource type="Texture2D" uid="uid://djdkgmdmnk7m" path="res://scenes/Assets/graphics/objects/stone_04.png" id="8_o5jek"]
+[ext_resource type="Texture2D" uid="uid://mv4gliu768q0" path="res://scenes/Assets/graphics/objects/stone_05.png" id="9_wobld"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13nmn"]
-size = Vector2(53, 49)
+size = Vector2(11.999999, 33.52941)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vfn02"]
+size = Vector2(51.999996, 28.823528)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_aho7y"]
+radius = 28.160255
 
 [sub_resource type="Animation" id="Animation_juyhj"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CollisionShape2D:position")
+tracks/0/path = NodePath("CollisionShape2D_tree:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -24,147 +37,197 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ColorRect:position")
+tracks/1/path = NodePath("CollisionShape2D_tree:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-27, -25)]
+"values": [0.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("ColorRect:rotation")
+tracks/2/path = NodePath("CollisionShape2D_tree:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [Vector2(1, 1)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("CollisionShape2D:rotation")
+tracks/3/path = NodePath("Sprite2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [Vector2(-0.4999978, 5.364418e-06)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("ColorRect:scale")
+tracks/4/path = NodePath("Sprite2D:scale")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(0.041536044, 0.04120603)]
 }
-tracks/5/type = "value"
-tracks/5/imported = false
-tracks/5/enabled = true
-tracks/5/path = NodePath("CollisionShape2D:scale")
-tracks/5/interp = 1
-tracks/5/loop_wrap = true
-tracks/5/keys = {
+
+[sub_resource type="Animation" id="Animation_3dmjm"]
+resource_name = "barrel"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(1, 1)]
+"values": [Vector2(0.065804936, 0.056876935)]
 }
 
 [sub_resource type="Animation" id="Animation_ru8tf"]
 resource_name = "bounce_stone"
+length = 2.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("CollisionShape2D:position")
+tracks/0/path = NodePath("CollisionShape2D_tree:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1.8, 1),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1.8, 1, 1.8, 1),
 "update": 0,
-"values": [Vector2(0, 0), Vector2(0, -170), Vector2(0, 0)]
+"values": [Vector2(0, 0), Vector2(0, -170), Vector2(0, 0), Vector2(0, -170), Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ColorRect:position")
+tracks/1/path = NodePath("CollisionShape2D_tree:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1.8025026, 1),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(-27, -25), Vector2(-27, -194), Vector2(-27, -25)]
+"values": [0.0, -1.5707964, -3.1415927, -4.71238898038469, -6.283185307179586]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("ColorRect:rotation")
+tracks/2/path = NodePath("CollisionShape2D_tree:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.48, 1, 1.5, 2.0333333),
+"transitions": PackedFloat32Array(0.17075527, 21.11203, 0.11265645, 21.11203, 0.11265645),
 "update": 0,
-"values": [0.0, -1.5707964, -3.1415927]
+"values": [Vector2(1, 1.7), Vector2(0.7, 2), Vector2(1, 1.7), Vector2(0.7, 2), Vector2(1, 1.7)]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("CollisionShape2D:rotation")
+tracks/3/path = NodePath("Sprite2D:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1.79, 1, 1.79, 1),
 "update": 0,
-"values": [0.0, -1.5707964, -3.1415927]
+"values": [Vector2(-0.4999978, 5.364418e-06), Vector2(-1, -171.99998), Vector2(-0.4999978, 0), Vector2(-1, -171.99998), Vector2(-0.4999978, 0)]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("ColorRect:scale")
+tracks/4/path = NodePath("Sprite2D:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.48, 1),
-"transitions": PackedFloat32Array(0.17075527, 21.11203, 0.11265645),
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1, 1.7), Vector2(0.7, 2), Vector2(1, 1.7)]
+"values": [0.0, -1.5707964, -3.1415927, -4.71238898038469, -6.283185307179586]
 }
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("CollisionShape2D:scale")
+tracks/5/path = NodePath("Sprite2D:scale")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
-"times": PackedFloat32Array(0, 0.48, 1),
-"transitions": PackedFloat32Array(0.17075527, 21.11203, 0.11265645),
+"times": PackedFloat32Array(0, 0.5083333, 1.0083333, 1.5083333, 2.0083332),
+"transitions": PackedFloat32Array(0.17075527, 21.11203, 0.11265645, 21.11203, 0.11265645),
 "update": 0,
-"values": [Vector2(1, 1.7), Vector2(0.7, 2), Vector2(1, 1.7)]
+"values": [Vector2(0.041536044, 0.04120603), Vector2(0.028790805, 0.048955645), Vector2(0.041536044, 0.04120603), Vector2(0.028790805, 0.048955645), Vector2(0.041536044, 0.04120603)]
+}
+
+[sub_resource type="Animation" id="Animation_vfn02"]
+resource_name = "box"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.0600414, 0.053427424)]
+}
+
+[sub_resource type="Animation" id="Animation_rws61"]
+resource_name = "stone_shower"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.506)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D_tree:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1.7)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_qcatw"]
 _data = {
 &"RESET": SubResource("Animation_juyhj"),
-&"bounce_stone": SubResource("Animation_ru8tf")
+&"barrel": SubResource("Animation_3dmjm"),
+&"bounce_stone": SubResource("Animation_ru8tf"),
+&"box": SubResource("Animation_vfn02"),
+&"stone_shower": SubResource("Animation_rws61")
 }
 
-[node name="DamageObject" type="Area2D" unique_id=238155016]
+[node name="DamageObject" type="Area2D" unique_id=238155016 node_paths=PackedStringArray("box_collision", "tree_collision", "stones_collision")]
 disable_mode = 2
 gravity_space_override = 1
 gravity = 75.0
@@ -172,15 +235,39 @@ script = ExtResource("1_juyhj")
 speed_flying = 400.0
 gravity_min = 150.0
 gravity_max = 350.0
+barrel = ExtResource("2_3dmjm")
+box = ExtResource("3_rws61")
+tree = ExtResource("4_m2hsh")
+box_collision = NodePath("CollisionShape2D_box")
+tree_collision = NodePath("CollisionShape2D_tree")
+stones_collision = NodePath("CollisionShape2D_stones")
+stone_01 = ExtResource("5_aho7y")
+stone_02 = ExtResource("6_bx0b0")
+stone_03 = ExtResource("7_sdm5m")
+stone_04 = ExtResource("8_o5jek")
+stone_05 = ExtResource("9_wobld")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1122247381]
+[node name="CollisionShape2D_tree" type="CollisionShape2D" parent="." unique_id=1122247381]
 shape = SubResource("RectangleShape2D_13nmn")
 
+[node name="CollisionShape2D_box" type="CollisionShape2D" parent="." unique_id=788216409]
+visible = false
+position = Vector2(-1.9073486e-06, 0.5)
+scale = Vector2(1, 1.7)
+shape = SubResource("RectangleShape2D_vfn02")
+
+[node name="CollisionShape2D_stones" type="CollisionShape2D" parent="." unique_id=893177707]
+visible = false
+shape = SubResource("CircleShape2D_aho7y")
+
 [node name="ColorRect" type="ColorRect" parent="." unique_id=925489054]
+visible = false
 offset_left = -27.0
 offset_top = -25.0
 offset_right = 26.0
 offset_bottom = 25.0
+rotation = -3.1415927
+scale = Vector2(1, 1.7)
 pivot_offset = Vector2(27, 25)
 color = Color(0.1584723, 0.15847233, 0.15847224, 1)
 
@@ -196,8 +283,9 @@ libraries/ = SubResource("AnimationLibrary_qcatw")
 [node name="CPUParticles2D" parent="." unique_id=78980542 instance=ExtResource("2_ru8tf")]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1227930693]
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("3_qcatw")
+position = Vector2(-0.4999978, 5.364418e-06)
+scale = Vector2(0.041536044, 0.04120603)
+texture = ExtResource("4_m2hsh")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
