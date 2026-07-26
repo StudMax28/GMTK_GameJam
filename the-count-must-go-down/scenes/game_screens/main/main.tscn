@@ -37,7 +37,7 @@ _data = {
 &"reduceTime": SubResource("Animation_l87c0")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nr2x3"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_apn3w"]
 bg_color = Color(0.8666667, 0.88235295, 0.88235295, 0.6)
 border_width_left = 5
 border_width_top = 5
@@ -49,8 +49,8 @@ expand_margin_top = 5.0
 expand_margin_right = 5.0
 expand_margin_bottom = 5.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7xtry"]
-bg_color = Color(0.33333334, 0.34509805, 0.36078432, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uhiuh"]
+bg_color = Color(0.53781784, 0.013071229, 0.06171017, 1)
 
 [sub_resource type="Animation" id="Animation_f5gst"]
 length = 0.001
@@ -206,13 +206,14 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 0
 
-[node name="TimeBar" type="ProgressBar" parent="CanvasLayer/MarginContainer" unique_id=3470078]
-custom_minimum_size = Vector2(0, 50)
+[node name="TimeBar" type="ProgressBar" parent="CanvasLayer/MarginContainer" unique_id=508406008]
+custom_minimum_size = Vector2(0, 30)
 custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_nr2x3")
-theme_override_styles/fill = SubResource("StyleBoxFlat_7xtry")
+theme_override_styles/background = SubResource("StyleBoxFlat_apn3w")
+theme_override_styles/fill = SubResource("StyleBoxFlat_uhiuh")
 value = 50.0
+show_percentage = false
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=170844902]
 layout_mode = 2
@@ -245,7 +246,7 @@ texture_under = ExtResource("5_p07le")
 texture_progress = ExtResource("5_p07le")
 tint_under = Color(1, 1, 1, 0.5372549)
 tint_over = Color(1, 1, 1, 0.26666668)
-tint_progress = Color(0.33310115, 0.34558588, 0.36128575, 1)
+tint_progress = Color(0.5372549, 0.011764706, 0.0627451, 1)
 
 [node name="Unten_TextureProgressBar2" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1274376452]
 custom_minimum_size = Vector2(70, 70)
@@ -258,7 +259,7 @@ texture_under = ExtResource("6_6uobj")
 texture_progress = ExtResource("6_6uobj")
 tint_under = Color(1, 1, 1, 0.5372549)
 tint_over = Color(1, 1, 1, 0.26666668)
-tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+tint_progress = Color(0.5372549, 0.011764706, 0.0627451, 1)
 
 [node name="Links_TextureProgressBar3" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=113254477]
 custom_minimum_size = Vector2(70, 70)
@@ -271,7 +272,7 @@ texture_under = ExtResource("7_4xcqp")
 texture_progress = ExtResource("7_4xcqp")
 tint_under = Color(1, 1, 1, 0.5372549)
 tint_over = Color(1, 1, 1, 0.26666668)
-tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+tint_progress = Color(0.5372549, 0.011764706, 0.0627451, 1)
 
 [node name="Rechts_TextureProgressBar4" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=826657048]
 custom_minimum_size = Vector2(70, 70)
@@ -284,7 +285,7 @@ texture_under = ExtResource("8_6qnuo")
 texture_progress = ExtResource("8_6qnuo")
 tint_under = Color(1, 1, 1, 0.5372549)
 tint_over = Color(1, 1, 1, 0.26666668)
-tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+tint_progress = Color(0.5372549, 0.011764706, 0.0627451, 1)
 
 [node name="SwipePlayer" type="AnimationPlayer" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=792186375]
 libraries/ = SubResource("AnimationLibrary_eo0ll")

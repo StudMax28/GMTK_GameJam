@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://fbodn7wsyu27"]
 
 [ext_resource type="PackedScene" uid="uid://c735kus687su7" path="res://scenes/characters/count.tscn" id="1_7y6o0"]
-[ext_resource type="PackedScene" uid="uid://bnfxax65g1qsy" path="res://scenes/test/parallax_background.tscn" id="1_srrlh"]
+[ext_resource type="PackedScene" uid="uid://77eexqbqvp83" path="res://scenes/test/parallax_background.tscn" id="1_srrlh"]
 [ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob/mob.tscn" id="5_fh32d"]
 [ext_resource type="Script" uid="uid://nn3iam67uwip" path="res://scenes/game_objects/timer.gd" id="5_srrlh"]
 [ext_resource type="Texture2D" uid="uid://mv32l62k5up1" path="res://scenes/Assets/Pfeil-Oben.png" id="6_6a4ci"]
@@ -290,7 +290,6 @@ tint_progress = Color(0.5372549, 0.011764706, 0.0627451, 1)
 libraries/ = SubResource("AnimationLibrary_g8pnr")
 
 [node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=2127909842]
-visible = false
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoOverlay" unique_id=1049035133]
 material = SubResource("CanvasItemMaterial_gxm5x")
