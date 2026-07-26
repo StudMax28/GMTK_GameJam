@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvd4dhcwki3q4"]
 
 [ext_resource type="Script" uid="uid://cw7w0de5r550g" path="res://scenes/game_screens/start_menu/start_menu.gd" id="1_fsral"]
-[ext_resource type="PackedScene" uid="uid://bnfxax65g1qsy" path="res://scenes/test/parallax_background.tscn" id="2_5te0a"]
+[ext_resource type="PackedScene" uid="uid://bnfxax65g1qsy" path="res://scenes/game_screens/parallax_background.tscn" id="2_5te0a"]
 [ext_resource type="VideoStream" uid="uid://c158bf8shmuii" path="res://scenes/Assets/video/film_overlay_2_cropped.ogv" id="4_2ve8d"]
 
 [sub_resource type="Environment" id="Environment_f6l6y"]

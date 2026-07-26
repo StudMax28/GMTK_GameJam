@@ -27,6 +27,9 @@ text = "Controls:
 
 Player 1 - The Angry Mob:
 
+WASD - Move & Jump
+Enter - Shoot Pitchfork (+10 sec)
+
  "
 wrap_mode = 1
 
@@ -41,7 +44,18 @@ offset_bottom = 492.0
 grow_horizontal = 2
 text = "Controls:
 
-Player 1 - The Angry Mob:
+Player 2 - The Count:
+
+Arrow Left - Basic Crate (-1 sec)
+Arrow Up - Flying Barell (-3 sec)
+Arrow Right - Hail of Stones (-7 sec)
+Arrow Down - Bouncing Log (-5 sec)
+
+Enter - Trashtalk Counter (+10 sec) 
+
+
+
+
 
  "
 wrap_mode = 1
