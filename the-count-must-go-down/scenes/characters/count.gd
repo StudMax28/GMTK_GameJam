@@ -1,4 +1,5 @@
 extends Node
+
 @export var timer_label: RichTextLabel 
 @export var timer: Timer 
 @export var spawn_point_rocks: Node2D
@@ -13,6 +14,7 @@ extends Node
 @export var sounds: Array[AudioStream] = []
 @onready var audio_player: AudioStreamPlayer2D = $AudioStreamPlayer2D
 @onready var swipe_player: AnimationPlayer = $"../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/SwipePlayer"
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 const DAMAGE_OBJECT = preload("uid://bt37x0j3i2ab4")
 
@@ -133,6 +135,8 @@ func trashtalk():
 func _on_timer_timeout() -> void:
 	can_trashtalk = true
 
+func won() -> void:
+	animation_player.play("won")
 
 func _on_mob_got_hit() -> void:
 	trashtalk_counter = true

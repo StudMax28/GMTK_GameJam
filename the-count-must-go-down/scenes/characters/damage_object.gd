@@ -44,27 +44,39 @@ func sprites(id: int) -> void:
 	if id == 1:
 		sprite_2d.texture = box
 		box_collision.show()
+		box_collision.disabled = false
 		tree_collision.hide()
+		tree_collision.disabled = true
 		stones_collision.hide()
+		stones_collision.disabled = true
 		animation_player.play("box")
 	if id == 2:
 		sprite_2d.texture = barrel
 		box_collision.show()
+		box_collision.disabled = false
 		tree_collision.hide()
+		tree_collision.disabled = true
 		stones_collision.hide()
+		stones_collision.disabled = true
 		animation_player.play("barrel")
 	if id == 3:
 		box_collision.hide()
+		box_collision.disabled = true
 		tree_collision.hide()
+		tree_collision.disabled = true
 		stones_collision.show()
+		stones_collision.disabled = false
 		sprite_2d.texture = stones.pick_random()
 		animation_player.play("stone_shower")
 		
 func play_bounce() -> void:
 	sprite_2d.texture = tree
 	box_collision.hide()
+	box_collision.disabled = true
 	tree_collision.show()
+	tree_collision.disabled = false
 	stones_collision.hide()
+	stones_collision.disabled = true
 	animation_player.play("bounce_stone")
 	
 func destroy() -> void:

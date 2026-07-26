@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cw7w0de5r550g" path="res://scenes/game_screens/start_menu/start_menu.gd" id="1_fsral"]
 [ext_resource type="PackedScene" uid="uid://bnfxax65g1qsy" path="res://scenes/game_screens/parallax_background.tscn" id="2_5te0a"]
 [ext_resource type="VideoStream" uid="uid://c158bf8shmuii" path="res://scenes/Assets/video/film_overlay_2_cropped.ogv" id="4_2ve8d"]
+[ext_resource type="FontFile" uid="uid://4i7iuity6mrk" path="res://scenes/Assets/graphics/font/canterbury.regular.ttf" id="4_fsral"]
 
 [sub_resource type="Environment" id="Environment_f6l6y"]
 background_mode = 3
@@ -27,6 +28,7 @@ position = Vector2(-4.0000005, 369.00003)
 scale = Vector2(0.14370885, 0.14370885)
 
 [node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=624163083]
+visible = false
 
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoOverlay" unique_id=923670739]
 material = SubResource("CanvasItemMaterial_fsral")
@@ -41,6 +43,28 @@ loop = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=190291072]
 
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1629964262]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -389.0
+offset_right = 389.0
+offset_bottom = 68.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_top = 50
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/MarginContainer" unique_id=683289724]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.87075263, 0, 0.068528995, 1)
+theme_override_fonts/normal_font = ExtResource("4_fsral")
+theme_override_font_sizes/normal_font_size = 80
+text = "The Count must go Down"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 3
+
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1683946345]
 anchors_preset = 8
 anchor_left = 0.5
@@ -54,21 +78,34 @@ offset_bottom = 50.5
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
+theme_override_constants/separation = 5
 
 [node name="Start" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=349983133]
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fsral")
+theme_override_font_sizes/font_size = 20
 text = "Start"
 
 [node name="Controls" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=947405867]
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fsral")
+theme_override_font_sizes/font_size = 20
 text = "Controls"
 
 [node name="How to Play" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1894941964]
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fsral")
+theme_override_font_sizes/font_size = 20
 text = "How to play"
 
 [node name="Credits" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1455999713]
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_fsral")
+theme_override_font_sizes/font_size = 20
 text = "Credits
 "
 

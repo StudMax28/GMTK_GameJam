@@ -284,6 +284,7 @@ libraries/ = SubResource("AnimationLibrary_qcatw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1227930693]
 position = Vector2(-0.4999978, 5.364418e-06)
+rotation = -4.8110347
 scale = Vector2(0.041536044, 0.04120603)
 texture = ExtResource("4_m2hsh")
 

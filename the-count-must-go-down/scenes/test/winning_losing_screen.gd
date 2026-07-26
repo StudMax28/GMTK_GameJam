@@ -1,6 +1,6 @@
-extends Control
-@onready var count: PanelContainer = $Count
-@onready var mob: PanelContainer = $Mob
+extends Node2D
+@onready var count: PanelContainer = $CanvasLayer/Count
+@onready var mob: PanelContainer = $CanvasLayer/Mob
 
 func _ready() -> void:
 

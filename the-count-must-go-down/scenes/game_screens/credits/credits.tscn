@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bm4521iqjubf7"]
 
 [ext_resource type="Script" uid="uid://dboypvbs0xt1g" path="res://scenes/game_screens/credits/credits.gd" id="1_credits"]
+[ext_resource type="FontFile" uid="uid://4i7iuity6mrk" path="res://scenes/Assets/graphics/font/canterbury.regular.ttf" id="2_yyvvc"]
 
 [node name="Credits" type="Node2D" unique_id=11323600]
 script = ExtResource("1_credits")
@@ -23,7 +24,9 @@ size_flags_horizontal = 4
 
 [node name="Title" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=830282642]
 layout_mode = 2
-text = "CREDITS"
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
+text = "Credits"
 horizontal_alignment = 1
 
 [node name="Spacer1" type="Control" parent="CanvasLayer/VBoxContainer" unique_id=617482820]
@@ -32,11 +35,15 @@ layout_mode = 2
 
 [node name="DeveloperHeader" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=788262318]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
 text = "A Game by"
 horizontal_alignment = 1
 
 [node name="Developer" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=257376058]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
 text = "Max Alber & Tobias Ungerböck"
 horizontal_alignment = 1
 
@@ -46,11 +53,15 @@ layout_mode = 2
 
 [node name="ArtHeader" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1376020217]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
 text = "Art by"
 horizontal_alignment = 1
 
 [node name="Art" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=281082937]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
 text = "Andrea Windisch"
 horizontal_alignment = 1
 
@@ -60,11 +71,15 @@ layout_mode = 2
 
 [node name="MusicHeader" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=810210936]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
 text = "Music & SFX by"
 horizontal_alignment = 1
 
 [node name="Music" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1602342815]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
 text = "Tobias Ungerböck"
 horizontal_alignment = 1
 
@@ -74,11 +89,15 @@ layout_mode = 2
 
 [node name="VoiceHeader" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=2133835055]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
 text = "Voice Actors"
 horizontal_alignment = 1
 
 [node name="Voice" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1874979846]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
 text = "Chris Raicu"
 horizontal_alignment = 1
 
@@ -88,6 +107,8 @@ layout_mode = 2
 
 [node name="Back" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1944249898]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yyvvc")
+theme_override_font_sizes/font_size = 25
 text = "Back"
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Back" to="." method="_on_back_pressed"]

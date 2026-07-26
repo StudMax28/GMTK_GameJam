@@ -18,13 +18,28 @@ const max_time = 180.0
 var count_won = false
 
 func count_win() -> void:
-	await get_tree().create_timer(1.5).timeout
+	#await get_tree().create_timer(1.5).timeout
 	#get_tree().paused = true
-	count_won = true
-	await get_tree().change_scene_to_file("res://scenes/test/Winning_Losing_Screen.tscn")
+	#count_won = true
+	var count = get_tree().get_first_node_in_group("Count")
+	if count != null:
+		count.won()
+	var mob = get_tree().get_first_node_in_group("Mob")
+	mob.queue_free()
+	var ui = get_tree().get_first_node_in_group("UI")
+	ui.hide()
+	var won = get_tree().get_first_node_in_group("Count_won")
+	won.show()
+	#await get_tree().change_scene_to_file("res://scenes/test/Winning_Losing_Screen.tscn")
 	
 func mob_win() -> void:
 	#get_tree().paused = true
-	count_won = false
-	await get_tree().change_scene_to_file("res://scenes/test/Winning_Losing_Screen.tscn")
-	
+	var count = get_tree().get_first_node_in_group("Count")
+	count.queue_free()
+	var mob = get_tree().get_first_node_in_group("Mob")
+	if mob != null:
+		mob.won()
+	var ui = get_tree().get_first_node_in_group("UI")
+	ui.hide()
+	var won = get_tree().get_first_node_in_group("Mob_won")
+	won.show()

@@ -70,6 +70,18 @@ tracks/3/keys = {
 "update": 1,
 "values": [1]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Members:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -9.333334)]
+}
 
 [sub_resource type="Animation" id="Animation_eil72"]
 resource_name = "hit"
@@ -124,10 +136,27 @@ tracks/3/keys = {
 "values": [0, 1]
 }
 
+[sub_resource type="Animation" id="Animation_4hvfh"]
+resource_name = "won"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Members:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -9.333334), Vector2(0, -100), Vector2(0, -9.333334)]
+}
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_4hvfh"]
 _data = {
 &"RESET": SubResource("Animation_qj1q0"),
-&"hit": SubResource("Animation_eil72")
+&"hit": SubResource("Animation_eil72"),
+&"won": SubResource("Animation_4hvfh")
 }
 
 [node name="Mob" type="CharacterBody2D" unique_id=1826549666 node_paths=PackedStringArray("movement_component", "attack_component")]

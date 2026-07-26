@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c8wqaj2kr6j7o"]
 
 [ext_resource type="Script" uid="uid://dboypvbs0xt1g" path="res://scenes/game_screens/credits/credits.gd" id="1_e2klq"]
+[ext_resource type="FontFile" uid="uid://4i7iuity6mrk" path="res://scenes/Assets/graphics/font/canterbury.regular.ttf" id="2_q5uv8"]
 
 [node name="HowTo" type="Node2D" unique_id=11323600]
 script = ExtResource("1_e2klq")
@@ -12,6 +13,8 @@ offset_left = 365.0
 offset_top = 539.0
 offset_right = 765.0
 offset_bottom = 570.0
+theme_override_fonts/font = ExtResource("2_q5uv8")
+theme_override_font_sizes/font_size = 25
 text = "Back"
 
 [node name="TextEdit" type="TextEdit" parent="CanvasLayer" unique_id=1241714289]
@@ -23,6 +26,8 @@ offset_top = 44.0
 offset_right = 477.0
 offset_bottom = 492.0
 grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_q5uv8")
+theme_override_font_sizes/font_size = 25
 text = "How to Play:
  
 Player 1 - The Angry Mob:
