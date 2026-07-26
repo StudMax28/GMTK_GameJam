@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://d4bfnpu06wcci" path="res://scenes/characters/mob/attack/attack_component.gd" id="4_eil72"]
 [ext_resource type="PackedScene" uid="uid://bu8u1a3fhlh4s" path="res://scenes/characters/mob/projectiles/Pitchfork.tscn" id="5_qj1q0"]
 [ext_resource type="AudioStream" uid="uid://kk6vnyi1fu36" path="res://scenes/Assets/audio/sfx/voices/angry_mob_loop.mp3" id="6_eil72"]
+[ext_resource type="PackedScene" uid="uid://de1jn2tehj3g2" path="res://scenes/game_objects/dust_cloud/dust_cloud.tscn" id="7_4hvfh"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4hvfh"]
 radius = 7.333336
@@ -201,5 +202,9 @@ libraries/ = SubResource("AnimationLibrary_4hvfh")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2087570480]
 stream = ExtResource("6_eil72")
+
+[node name="DustCloud" parent="." unique_id=1080161079 instance=ExtResource("7_4hvfh")]
+position = Vector2(-23.333334, 19.333336)
+scale = Vector2(0.141221, 0.14782524)
 
 [connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_area_entered"]

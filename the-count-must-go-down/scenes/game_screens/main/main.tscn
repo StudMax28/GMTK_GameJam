@@ -188,7 +188,7 @@ time_bar = NodePath("../CanvasLayer/MarginContainer/TimeBar")
 
 [node name="Mob" parent="." unique_id=1826549666 node_paths=PackedStringArray("timer") instance=ExtResource("4_gt6bt")]
 position = Vector2(178, 576)
-scale = Vector2(1.9799975, 1.9799975)
+scale = Vector2(1.7794008, 1.9618269)
 timer = NodePath("../Timer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2052835350]

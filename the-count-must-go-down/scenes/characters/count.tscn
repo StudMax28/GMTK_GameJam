@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://fgn8geesxkl8" path="res://scenes/characters/count.gd" id="1_apauj"]
 [ext_resource type="Texture2D" uid="uid://b6esv3to08vra" path="res://scenes/Assets/graphics/graf/Unbenanntes_Projekt-1.png" id="1_kjtea"]
-[ext_resource type="AudioStream" uid="uid://bttcu0s117ucp" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_1.mp3" id="2_wbpal"]
-[ext_resource type="AudioStream" uid="uid://crfe6mkvqo033" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_2.mp3" id="3_kjtea"]
-[ext_resource type="AudioStream" uid="uid://d0lxcrpd3v1g5" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_3.mp3" id="4_jk71k"]
-[ext_resource type="AudioStream" uid="uid://djxiflb85ma6n" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_4.mp3" id="5_50lmq"]
-[ext_resource type="AudioStream" uid="uid://b110heb6gl8vi" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_5.mp3" id="6_nyefa"]
-[ext_resource type="AudioStream" uid="uid://c07r68axnqhsd" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_6.mp3" id="7_j0uah"]
-[ext_resource type="AudioStream" uid="uid://cpybpxcj543iw" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_7.mp3" id="8_afi3l"]
-[ext_resource type="AudioStream" uid="uid://mgvs76w3oqel" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_8.mp3" id="9_o3vtg"]
-[ext_resource type="AudioStream" uid="uid://baf2oevwbhs5i" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_9.mp3" id="10_1xr0a"]
+[ext_resource type="AudioStream" uid="uid://bttcu0s117ucp" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_1.mp3" id="2_wbpal"]
+[ext_resource type="AudioStream" uid="uid://crfe6mkvqo033" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_2.mp3" id="3_kjtea"]
+[ext_resource type="AudioStream" uid="uid://d0lxcrpd3v1g5" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_3.mp3" id="4_jk71k"]
+[ext_resource type="AudioStream" uid="uid://djxiflb85ma6n" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_4.mp3" id="5_50lmq"]
+[ext_resource type="AudioStream" uid="uid://b110heb6gl8vi" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_5.mp3" id="6_nyefa"]
+[ext_resource type="AudioStream" uid="uid://c07r68axnqhsd" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_6.mp3" id="7_j0uah"]
+[ext_resource type="AudioStream" uid="uid://cpybpxcj543iw" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_7.mp3" id="8_afi3l"]
+[ext_resource type="AudioStream" uid="uid://mgvs76w3oqel" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_8.mp3" id="9_o3vtg"]
+[ext_resource type="AudioStream" uid="uid://baf2oevwbhs5i" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_9.mp3" id="10_1xr0a"]
+[ext_resource type="PackedScene" uid="uid://de1jn2tehj3g2" path="res://scenes/game_objects/dust_cloud/dust_cloud.tscn" id="12_jk71k"]
 
 [sub_resource type="Animation" id="Animation_exgos"]
 length = 0.001
@@ -114,5 +115,9 @@ texture = ExtResource("1_kjtea")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1177445414]
 libraries/ = SubResource("AnimationLibrary_kjtea")
 autoplay = &"move"
+
+[node name="DustCloud" parent="." unique_id=1080161079 instance=ExtResource("12_jk71k")]
+position = Vector2(-11, 71)
+scale = Vector2(0.27782342, 0.29635596)
 
 [connection signal="timeout" from="AudioStreamPlayer2D/TrashtalkTimer" to="." method="_on_timer_timeout"]
