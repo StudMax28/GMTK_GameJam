@@ -137,7 +137,7 @@ attack_component = NodePath("Attack")
 max_fall_speed = 1000.0
 
 [node name="Members" type="Node2D" parent="." unique_id=504663867]
-position = Vector2(0, -4.666667)
+position = Vector2(0, -9.333334)
 
 [node name="MobMember_1" parent="Members" unique_id=1208650912 instance=ExtResource("2_qj1q0")]
 position = Vector2(2, -3.5)

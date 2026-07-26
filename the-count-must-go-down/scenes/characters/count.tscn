@@ -1,27 +1,104 @@
 [gd_scene format=3 uid="uid://c735kus687su7"]
 
 [ext_resource type="Script" uid="uid://fgn8geesxkl8" path="res://scenes/characters/count.gd" id="1_apauj"]
-[ext_resource type="AudioStream" uid="uid://bttcu0s117ucp" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_1.mp3" id="2_wbpal"]
-[ext_resource type="AudioStream" uid="uid://crfe6mkvqo033" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_2.mp3" id="3_kjtea"]
-[ext_resource type="AudioStream" uid="uid://d0lxcrpd3v1g5" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_3.mp3" id="4_jk71k"]
-[ext_resource type="AudioStream" uid="uid://djxiflb85ma6n" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_4.mp3" id="5_50lmq"]
-[ext_resource type="AudioStream" uid="uid://b110heb6gl8vi" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_5.mp3" id="6_nyefa"]
-[ext_resource type="AudioStream" uid="uid://c07r68axnqhsd" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_6.mp3" id="7_j0uah"]
-[ext_resource type="AudioStream" uid="uid://cpybpxcj543iw" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_7.mp3" id="8_afi3l"]
-[ext_resource type="AudioStream" uid="uid://mgvs76w3oqel" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_8.mp3" id="9_o3vtg"]
-[ext_resource type="AudioStream" uid="uid://baf2oevwbhs5i" path="res://scenes/Assets/audio/sfx/voices_Count/count_voice_9.mp3" id="10_1xr0a"]
+[ext_resource type="Texture2D" uid="uid://b6esv3to08vra" path="res://scenes/Assets/graphics/graf/Unbenanntes_Projekt-1.png" id="1_kjtea"]
+[ext_resource type="AudioStream" uid="uid://bttcu0s117ucp" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_1.mp3" id="2_wbpal"]
+[ext_resource type="AudioStream" uid="uid://crfe6mkvqo033" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_2.mp3" id="3_kjtea"]
+[ext_resource type="AudioStream" uid="uid://d0lxcrpd3v1g5" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_3.mp3" id="4_jk71k"]
+[ext_resource type="AudioStream" uid="uid://djxiflb85ma6n" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_4.mp3" id="5_50lmq"]
+[ext_resource type="AudioStream" uid="uid://b110heb6gl8vi" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_5.mp3" id="6_nyefa"]
+[ext_resource type="AudioStream" uid="uid://c07r68axnqhsd" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_6.mp3" id="7_j0uah"]
+[ext_resource type="AudioStream" uid="uid://cpybpxcj543iw" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_7.mp3" id="8_afi3l"]
+[ext_resource type="AudioStream" uid="uid://mgvs76w3oqel" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_8.mp3" id="9_o3vtg"]
+[ext_resource type="AudioStream" uid="uid://baf2oevwbhs5i" path="res://scenes/Assets/audio/sfx/voices_Count/Count_Voice_9.mp3" id="10_1xr0a"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_1sea3"]
+[sub_resource type="Animation" id="Animation_exgos"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_uv3mr"]
+resource_name = "die"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.283185307179586]
+}
+
+[sub_resource type="Animation" id="Animation_1pvc5"]
+resource_name = "move"
+length = 0.13333334
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [-0.08726646259971647, 0.0, 0.08726646259971647]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -5), Vector2(0, 0), Vector2(0, -5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kjtea"]
+_data = {
+&"RESET": SubResource("Animation_exgos"),
+&"die": SubResource("Animation_uv3mr"),
+&"move": SubResource("Animation_1pvc5")
+}
 
 [node name="Count" type="Sprite2D" unique_id=314943667 node_paths=PackedStringArray("spawn_point_rocks")]
-scale = Vector2(36.245743, 38.146515)
-texture = SubResource("PlaceholderTexture2D_1sea3")
 script = ExtResource("1_apauj")
 spawn_point_rocks = NodePath("SpawnPointRocks")
 sounds = Array[AudioStream]([ExtResource("2_wbpal"), ExtResource("3_kjtea"), ExtResource("4_jk71k"), ExtResource("5_50lmq"), ExtResource("6_nyefa"), ExtResource("7_j0uah"), ExtResource("8_afi3l"), ExtResource("9_o3vtg"), ExtResource("10_1xr0a")])
 
 [node name="SpawnPointRocks" type="Node2D" parent="." unique_id=755679834]
-position = Vector2(-1.1863463, -6.617445e-24)
+position = Vector2(-53, 38)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1778546083]
 volume_db = 12.0
@@ -29,5 +106,13 @@ pitch_scale = 0.97
 
 [node name="TrashtalkTimer" type="Timer" parent="AudioStreamPlayer2D" unique_id=1108383917]
 one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=122965280]
+scale = Vector2(0.05901461, 0.05901461)
+texture = ExtResource("1_kjtea")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1177445414]
+libraries/ = SubResource("AnimationLibrary_kjtea")
+autoplay = &"move"
 
 [connection signal="timeout" from="AudioStreamPlayer2D/TrashtalkTimer" to="." method="_on_timer_timeout"]
