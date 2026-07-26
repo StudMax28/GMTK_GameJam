@@ -8,16 +8,16 @@
 [ext_resource type="AudioStream" uid="uid://kk6vnyi1fu36" path="res://scenes/Assets/audio/sfx/voices/angry_mob_loop.mp3" id="6_eil72"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4hvfh"]
-radius = 13.5
-height = 27.0
+radius = 7.333336
+height = 32.00001
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eil72"]
-radius = 15.0
-height = 48.00001
+radius = 17.333336
+height = 41.333344
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qj1q0"]
-radius = 15.5
-height = 31.0
+radius = 14.666667
+height = 33.333336
 
 [sub_resource type="Animation" id="Animation_qj1q0"]
 length = 0.001
@@ -137,7 +137,7 @@ attack_component = NodePath("Attack")
 max_fall_speed = 1000.0
 
 [node name="Members" type="Node2D" parent="." unique_id=504663867]
-position = Vector2(0, 1)
+position = Vector2(0, -4.666667)
 
 [node name="MobMember_1" parent="Members" unique_id=1208650912 instance=ExtResource("2_qj1q0")]
 position = Vector2(2, -3.5)
@@ -165,13 +165,14 @@ scale = Vector2(0.99999994, 0.99999994)
 
 [node name="SingleCollider" type="CollisionShape2D" parent="HitArea" unique_id=745306735]
 process_mode = 4
-position = Vector2(3.0000007, 11.499999)
+position = Vector2(9.536743e-07, 10)
+rotation = 1.5707964
 scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("CapsuleShape2D_4hvfh")
 debug_color = Color(0.18495163, 0.62785375, 0.40108395, 0.41960785)
 
 [node name="MultiCollider" type="CollisionShape2D" parent="HitArea" unique_id=1377387212]
-position = Vector2(0, -5.9604645e-08)
+position = Vector2(-2.666667, -2.666667)
 rotation = 3.1415927
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("CapsuleShape2D_eil72")

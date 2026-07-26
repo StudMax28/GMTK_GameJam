@@ -221,7 +221,8 @@ rechts_texture_progress_bar_4 = NodePath("../CanvasLayer/MarginContainer/MarginC
 time_bar = NodePath("../CanvasLayer/MarginContainer/TimeBar")
 
 [node name="Mob" parent="." unique_id=1826549666 node_paths=PackedStringArray("timer") instance=ExtResource("1_wvq6k")]
-position = Vector2(175.00002, 591)
+position = Vector2(178, 576)
+scale = Vector2(1.9799975, 1.9799975)
 timer = NodePath("../Timer")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2052835350]
