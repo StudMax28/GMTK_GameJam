@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crsftu81e5k45"]
 
-[ext_resource type="PackedScene" uid="uid://bnfxax65g1qsy" path="res://scenes/test/parallax_background.tscn" id="1_80qnx"]
+[ext_resource type="PackedScene" uid="uid://bnfxax65g1qsy" path="res://scenes/game_screens/parallax_background.tscn" id="1_80qnx"]
 [ext_resource type="Script" uid="uid://nn3iam67uwip" path="res://scenes/game_objects/timer.gd" id="4_313el"]
 [ext_resource type="PackedScene" uid="uid://c735kus687su7" path="res://scenes/characters/count.tscn" id="5_ai861"]
 [ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob/mob.tscn" id="6_o6xmx"]
@@ -14,8 +14,8 @@
 [sub_resource type="Environment" id="Environment_x44rx"]
 background_mode = 3
 adjustment_enabled = true
+adjustment_brightness = 1.5
 adjustment_contrast = 1.25
-adjustment_saturation = 0.0
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fh32d"]
 

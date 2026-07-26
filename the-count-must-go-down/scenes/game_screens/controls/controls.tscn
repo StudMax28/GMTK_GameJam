@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dboypvbs0xt1g" path="res://scenes/game_screens/credits/credits.gd" id="1_o6n6e"]
 
-[node name="Controls" type="Node2D" unique_id=11323600]
+[node name="HowTo" type="Node2D" unique_id=11323600]
 script = ExtResource("1_o6n6e")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385288105]
@@ -18,14 +18,46 @@ text = "Back"
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -200.0
-offset_top = 57.0
-offset_right = 200.0
-offset_bottom = 352.0
+offset_left = -477.0
+offset_top = 44.0
+offset_right = -19.0
+offset_bottom = 492.0
 grow_horizontal = 2
-text = "How to Play:
+text = "Controls:
 
-\"The Count must go Down\" is a 2 player arcade game. Where one player controls the angry mob, that "
+Player 1 - The Angry Mob:
+
+WASD - Move & Jump
+Enter - Shoot Pitchfork (+10 sec)
+
+ "
+wrap_mode = 1
+
+[node name="TextEdit2" type="TextEdit" parent="CanvasLayer" unique_id=1090145081]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 9.0
+offset_top = 44.0
+offset_right = 467.0
+offset_bottom = 492.0
+grow_horizontal = 2
+text = "Controls:
+
+Player 2 - The Count:
+
+Arrow Left - Basic Crate (-1 sec)
+Arrow Up - Flying Barell (-3 sec)
+Arrow Right - Hail of Stones (-7 sec)
+Arrow Down - Bouncing Log (-5 sec)
+
+Enter - Trashtalk Counter (+10 sec) 
+
+
+
+
+
+ "
 wrap_mode = 1
 
 [connection signal="pressed" from="CanvasLayer/Back" to="." method="_on_back_pressed"]

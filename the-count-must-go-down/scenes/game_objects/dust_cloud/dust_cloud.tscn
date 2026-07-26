@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://de1jn2tehj3g2"]
+
+[ext_resource type="Script" uid="uid://wnlvv5s7dqgm" path="res://scenes/game_objects/dust_cloud/dust_cloud.gd" id="1_3161o"]
+[ext_resource type="Texture2D" uid="uid://bb3dsc37pjeq8" path="res://scenes/Assets/graphics/cloud_01/cloud01-1.png" id="1_bcywm"]
+[ext_resource type="Texture2D" uid="uid://812vhge3yppj" path="res://scenes/Assets/graphics/cloud_01/cloud01-2.png" id="2_3161o"]
+[ext_resource type="Texture2D" uid="uid://dgtdmmfkc7emk" path="res://scenes/Assets/graphics/cloud_01/cloud01-3.png" id="3_ri2o2"]
+[ext_resource type="Texture2D" uid="uid://4hh5py4wcd45" path="res://scenes/Assets/graphics/cloud_01/cloud01-4.png" id="4_sdya2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y3rot"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bcywm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3161o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ri2o2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sdya2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="DustCloud" type="Node2D" unique_id=1080161079]
+script = ExtResource("1_3161o")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=407852217]
+position = Vector2(-147, -91)
+scale = Vector2(0.33301586, 0.33301586)
+sprite_frames = SubResource("SpriteFrames_y3rot")
+autoplay = "default"
+frame = 1
+frame_progress = 0.9519349

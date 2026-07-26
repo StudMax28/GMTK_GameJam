@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c8wqaj2kr6j7o"]
+
+[ext_resource type="Script" uid="uid://dboypvbs0xt1g" path="res://scenes/game_screens/credits/credits.gd" id="1_e2klq"]
+
+[node name="HowTo" type="Node2D" unique_id=11323600]
+script = ExtResource("1_e2klq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1385288105]
+
+[node name="Back" type="Button" parent="CanvasLayer" unique_id=1944249898]
+offset_left = 365.0
+offset_top = 539.0
+offset_right = 765.0
+offset_bottom = 570.0
+text = "Back"
+
+[node name="TextEdit" type="TextEdit" parent="CanvasLayer" unique_id=1241714289]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -477.0
+offset_top = 44.0
+offset_right = 477.0
+offset_bottom = 492.0
+grow_horizontal = 2
+text = "How to Play:
+ 
+Player 1 - The Angry Mob:
+The goal of the Mob is to chase down the evil Count and put him to justice for his wrongdoings. You have to stay alive for the duration of the chase by jumping and dodging the obstacles in your way. You can also throw a pitchfork in front of you to destroy objects, but be aware that this action will increase the timer of the Count and extend the duration of the chase. Use it sparingly.
+
+Player 2 - The Count:
+The goal of the count is to escape the angry mob, by laying obstacles in their way, as long as nobody is left. Pay attention though, as laying obstacles also requires you to sacrifice some valuable time you have, in order to escape. Keep an eye on the progress bar on the top. The basic attacks cost less, while the more advanced attacks consume significantly more time. To gain a boost in moral you also have to option to talk shit during the chase. If you time the trashtalk correctly, right after you hit your enemy you will gain some extra seconds, letting you stay alive for a little bit longer.
+ "
+wrap_mode = 1
+
+[connection signal="pressed" from="CanvasLayer/Back" to="." method="_on_back_pressed"]

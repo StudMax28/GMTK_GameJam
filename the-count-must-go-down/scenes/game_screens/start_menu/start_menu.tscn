@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://cvd4dhcwki3q4"]
 
-[ext_resource type="Texture2D" uid="uid://i4exqckxyfv2" path="res://scenes/Assets/Hills Layer 01.png" id="1_5te0a"]
 [ext_resource type="Script" uid="uid://cw7w0de5r550g" path="res://scenes/game_screens/start_menu/start_menu.gd" id="1_fsral"]
-[ext_resource type="Texture2D" uid="uid://druuu364gn41i" path="res://scenes/Assets/Hills Layer 03.png" id="2_2ve8d"]
-[ext_resource type="Texture2D" uid="uid://4cbr7kedmfnk" path="res://scenes/Assets/Hills Layer 05.png" id="3_fsral"]
+[ext_resource type="PackedScene" uid="uid://bnfxax65g1qsy" path="res://scenes/game_screens/parallax_background.tscn" id="2_5te0a"]
 [ext_resource type="VideoStream" uid="uid://c158bf8shmuii" path="res://scenes/Assets/video/film_overlay_2_cropped.ogv" id="4_2ve8d"]
 
 [sub_resource type="Environment" id="Environment_f6l6y"]
@@ -24,41 +22,9 @@ environment = SubResource("Environment_f6l6y")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1404782271]
 position = Vector2(578, 324)
 
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2096397711]
-scroll_scale = Vector2(0.3, 1)
-scroll_offset = Vector2(0.3, 0)
-repeat_size = Vector2(470, 0)
-autoscroll = Vector2(-10, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=334063909]
-position = Vector2(577, 329.00003)
-scale = Vector2(2.2539065, 2.5703127)
-texture = ExtResource("1_5te0a")
-region_rect = Rect2(416, 200, 0, 0)
-
-[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=108896405]
-scroll_scale = Vector2(0.5, 1)
-scroll_offset = Vector2(0.5, 0)
-repeat_size = Vector2(500, 0)
-autoscroll = Vector2(-20, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=342290647]
-position = Vector2(577, 329.00003)
-scale = Vector2(2.2539065, 2.5703127)
-texture = ExtResource("2_2ve8d")
-
-[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=548689970]
-scroll_offset = Vector2(1, 0)
-repeat_size = Vector2(500, 0)
-autoscroll = Vector2(-200, 0)
-repeat_times = 3
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1954240817]
-position = Vector2(577, 329.00003)
-scale = Vector2(2.2539065, 2.5703127)
-texture = ExtResource("3_fsral")
+[node name="ParallaxBackground" parent="." unique_id=899901992 instance=ExtResource("2_5te0a")]
+position = Vector2(-4.0000005, 369.00003)
+scale = Vector2(0.14370885, 0.14370885)
 
 [node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=624163083]
 
@@ -107,4 +73,6 @@ text = "Credits
 "
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/How to Play" to="." method="_on_how_to_play_pressed"]
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Credits" to="." method="_on_credits_pressed"]
