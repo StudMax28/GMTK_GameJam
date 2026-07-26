@@ -1,0 +1,311 @@
+[gd_scene format=3 uid="uid://crsftu81e5k45"]
+
+[ext_resource type="PackedScene" uid="uid://bnfxax65g1qsy" path="res://scenes/test/parallax_background.tscn" id="1_80qnx"]
+[ext_resource type="Script" uid="uid://nn3iam67uwip" path="res://scenes/game_objects/timer.gd" id="4_313el"]
+[ext_resource type="PackedScene" uid="uid://c735kus687su7" path="res://scenes/characters/count.tscn" id="5_ai861"]
+[ext_resource type="PackedScene" uid="uid://bsclvus71jxpa" path="res://scenes/characters/mob/mob.tscn" id="6_o6xmx"]
+[ext_resource type="Texture2D" uid="uid://mv32l62k5up1" path="res://scenes/Assets/Pfeil-Oben.png" id="7_01xwm"]
+[ext_resource type="Texture2D" uid="uid://byxi3u1c22okc" path="res://scenes/Assets/Pfeil-Unten.png" id="8_k0ffy"]
+[ext_resource type="Texture2D" uid="uid://vy2ej34vaia5" path="res://scenes/Assets/Pfeil-Links.png" id="9_1atua"]
+[ext_resource type="Texture2D" uid="uid://dxna254nlkths" path="res://scenes/Assets/Pfeil-Rechts.png" id="10_nkynf"]
+[ext_resource type="VideoStream" uid="uid://c158bf8shmuii" path="res://scenes/Assets/video/film_overlay_2_cropped.ogv" id="11_g6t81"]
+[ext_resource type="AudioStream" uid="uid://cdw6pd4wagxjs" path="res://scenes/Assets/audio/sfx/film reel/film_reel_loop.mp3" id="12_1ek4m"]
+
+[sub_resource type="Environment" id="Environment_x44rx"]
+background_mode = 3
+adjustment_enabled = true
+adjustment_contrast = 1.25
+adjustment_saturation = 0.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_fh32d"]
+
+[sub_resource type="Animation" id="Animation_upmo2"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_elqhd"]
+resource_name = "addTime"
+step = 0.1
+
+[sub_resource type="Animation" id="Animation_l87c0"]
+resource_name = "reduceTime"
+step = 0.1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_srrlh"]
+_data = {
+&"RESET": SubResource("Animation_upmo2"),
+&"addTime": SubResource("Animation_elqhd"),
+&"reduceTime": SubResource("Animation_l87c0")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nr2x3"]
+bg_color = Color(0.8666667, 0.88235295, 0.88235295, 0.6)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.78819084, 0.7817958, 0.7644096, 1)
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7xtry"]
+bg_color = Color(0.33333334, 0.34509805, 0.36078432, 1)
+
+[sub_resource type="Animation" id="Animation_f5gst"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Oben_TextureProgressBar:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Links_TextureProgressBar3:material:shader_parameter/progress")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ktudl"]
+resource_name = "swipe"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Oben_TextureProgressBar:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.10000001639132]
+}
+
+[sub_resource type="Animation" id="Animation_eo0ll"]
+resource_name = "swipe_links"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Links_TextureProgressBar3:material:shader_parameter/progress")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.10000002384186]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_eo0ll"]
+_data = {
+&"RESET": SubResource("Animation_f5gst"),
+&"swipe": SubResource("Animation_ktudl"),
+&"swipe_links": SubResource("Animation_eo0ll")
+}
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_f5gst"]
+blend_mode = 3
+
+[node name="TestScene" type="Node2D" unique_id=1573073600]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1568494414]
+environment = SubResource("Environment_x44rx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1097963055]
+position = Vector2(578, 324)
+
+[node name="ParallaxBackground" parent="." unique_id=899901992 instance=ExtResource("1_80qnx")]
+position = Vector2(-4.0000005, 369.00003)
+scale = Vector2(0.14370885, 0.14370885)
+
+[node name="World Boundaries" type="Node" parent="." unique_id=810052047]
+
+[node name="Lower Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1505288524]
+position = Vector2(0, 616)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Lower Bound" unique_id=675929235]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
+
+[node name="Left Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1909319341]
+position = Vector2(0, 644)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Left Bound" unique_id=713701922]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
+
+[node name="Upper Bound" type="StaticBody2D" parent="World Boundaries" unique_id=238421094]
+position = Vector2(1155, 0)
+rotation = 3.1415925
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Upper Bound" unique_id=985472484]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
+
+[node name="Right Bound" type="StaticBody2D" parent="World Boundaries" unique_id=1877808480]
+position = Vector2(1155, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Right Bound" unique_id=766844967]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
+
+[node name="Count Bound" type="StaticBody2D" parent="World Boundaries" unique_id=749229373]
+position = Vector2(974, 0)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World Boundaries/Count Bound" unique_id=1438426810]
+shape = SubResource("WorldBoundaryShape2D_fh32d")
+
+[node name="Timer" type="Timer" parent="." unique_id=1059906075]
+wait_time = 2.0
+one_shot = true
+script = ExtResource("4_313el")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Timer" unique_id=1205035401]
+libraries/ = SubResource("AnimationLibrary_srrlh")
+
+[node name="Count" parent="." unique_id=314943667 node_paths=PackedStringArray("timer_label", "timer", "oben_texture_progress_bar", "unten_texture_progress_bar_2", "links_texture_progress_bar_3", "rechts_texture_progress_bar_4", "time_bar") instance=ExtResource("5_ai861")]
+position = Vector2(1020, 555)
+timer_label = NodePath("../CanvasLayer/MarginContainer/MarginContainer/Timer_Label")
+timer = NodePath("../Timer")
+oben_texture_progress_bar = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Oben_TextureProgressBar")
+unten_texture_progress_bar_2 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Unten_TextureProgressBar2")
+links_texture_progress_bar_3 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Links_TextureProgressBar3")
+rechts_texture_progress_bar_4 = NodePath("../CanvasLayer/MarginContainer/MarginContainer/VBoxContainer/Rechts_TextureProgressBar4")
+time_bar = NodePath("../CanvasLayer/MarginContainer/TimeBar")
+
+[node name="Mob" parent="." unique_id=1826549666 node_paths=PackedStringArray("timer") instance=ExtResource("6_o6xmx")]
+position = Vector2(178, 576)
+scale = Vector2(1.9799975, 1.9799975)
+timer = NodePath("../Timer")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2052835350]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer" unique_id=1255005042]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="TimeBar" type="ProgressBar" parent="CanvasLayer/MarginContainer" unique_id=3470078]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_nr2x3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7xtry")
+value = 50.0
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer" unique_id=170844902]
+layout_mode = 2
+
+[node name="Timer_Label" type="RichTextLabel" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=2111977773]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 28
+text = "03:00"
+fit_content = true
+scroll_active = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer/MarginContainer" unique_id=1511578016]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="Oben_TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=155006791]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+step = 0.01
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("7_01xwm")
+texture_progress = ExtResource("7_01xwm")
+tint_under = Color(1, 1, 1, 0.5372549)
+tint_over = Color(1, 1, 1, 0.26666668)
+tint_progress = Color(0.33310115, 0.34558588, 0.36128575, 1)
+
+[node name="Unten_TextureProgressBar2" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=1274376452]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+step = 0.01
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("8_k0ffy")
+texture_progress = ExtResource("8_k0ffy")
+tint_under = Color(1, 1, 1, 0.5372549)
+tint_over = Color(1, 1, 1, 0.26666668)
+tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+
+[node name="Links_TextureProgressBar3" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=113254477]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+step = 0.01
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("9_1atua")
+texture_progress = ExtResource("9_1atua")
+tint_under = Color(1, 1, 1, 0.5372549)
+tint_over = Color(1, 1, 1, 0.26666668)
+tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+
+[node name="Rechts_TextureProgressBar4" type="TextureProgressBar" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=826657048]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(70, 70)
+layout_mode = 2
+step = 0.01
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("10_nkynf")
+texture_progress = ExtResource("10_nkynf")
+tint_under = Color(1, 1, 1, 0.5372549)
+tint_over = Color(1, 1, 1, 0.26666668)
+tint_progress = Color(0.33333334, 0.34509805, 0.36078432, 1)
+
+[node name="SwipePlayer" type="AnimationPlayer" parent="CanvasLayer/MarginContainer/MarginContainer/VBoxContainer" unique_id=792186375]
+libraries/ = SubResource("AnimationLibrary_eo0ll")
+
+[node name="VideoOverlay" type="CanvasLayer" parent="." unique_id=1564478065]
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="VideoOverlay" unique_id=758559308]
+material = SubResource("CanvasItemMaterial_f5gst")
+offset_left = -272.3429
+offset_top = -169.0
+offset_right = 1429.3429
+offset_bottom = 824.0
+stream = ExtResource("11_g6t81")
+autoplay = true
+expand = true
+loop = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1853860794]
+stream = ExtResource("12_1ek4m")
+volume_db = 4.0
+autoplay = true
+
+[connection signal="got_hit" from="Mob" to="Count" method="_on_mob_got_hit"]
+[connection signal="has_attacked" from="Mob" to="Timer" method="_on_mob_has_attacked"]
